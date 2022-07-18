@@ -265,39 +265,39 @@
       </view>
       <view class="cu-form-group">
         <view class="title">屈服强度</view>
-        <input type="digit" bindfocus="jiaodian" value="{{property.qfqd}}" placeholder="{{daiscone[inxt].qualified.qfqd}}" name='qfqd'></input>
+        <input type="text" bindfocus="jiaodian" value="{{property.qfqd}}" placeholder="{{daiscone[inxt].qualified.qfqd}}" name='qfqd'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">抗拉强度</view>
-        <input type="digit" value="{{property.klqd}}" placeholder="{{daiscone[inxt].qualified.klqd}}" name='klqd'></input>
+        <input type="text" value="{{property.klqd}}" placeholder="{{daiscone[inxt].qualified.klqd}}" name='klqd'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">延伸率</view>
-        <input type="digit" value="{{property.ysl}}" placeholder="{{daiscone[inxt].qualified.ysl}}" name='ysl'></input>
+        <input type="text" value="{{property.ysl}}" placeholder="{{daiscone[inxt].qualified.ysl}}" name='ysl'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">R值</view>
-        <input type="digit" value="{{property.r}}" placeholder="{{daiscone[inxt].qualified.r}}" name='r'></input>
+        <input type="text" value="{{property.r}}" placeholder="{{daiscone[inxt].qualified.r}}" name='r'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">N值</view>
-        <input type="digit" value="{{property.n}}" placeholder="{{daiscone[inxt].qualified.n}}" name='n'></input>
+        <input type="text" value="{{property.n}}" placeholder="{{daiscone[inxt].qualified.n}}" name='n'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">粗糙度PC值</view>
-        <input type="digit" value="{{property.pc}}" placeholder="{{daiscone[inxt].qualified.pc}}" name='pc'></input>
+        <input type="text" value="{{property.pc}}" placeholder="{{daiscone[inxt].qualified.pc}}" name='pc'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">粗糙度Ra值</view>
-        <input type="digit" value="{{property.ra}}" placeholder="{{daiscone[inxt].qualified.ra}}" name='ra'></input>
+        <input type="text" value="{{property.ra}}" placeholder="{{daiscone[inxt].qualified.ra}}" name='ra'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">厚度</view>
-        <input type="digit" value="{{property.btz}}" placeholder="{{daiscone[inxt].qualified.btz}}" name='btz'></input>
+        <input type="text" value="{{property.btz}}" placeholder="{{daiscone[inxt].qualified.btz}}" name='btz'></input>
       </view>
       <view class="cu-form-group">
         <view class="title">镀锌量</view>
-        <input type="digit" value="{{property.dxl}}" placeholder="{{daiscone[inxt].qualified.dxl}}" name='dxl'></input>
+        <input type="text" value="{{property.dxl}}" placeholder="{{daiscone[inxt].qualified.dxl}}" name='dxl'></input>
       </view>
       </view>
     </view>

@@ -293,7 +293,7 @@ Page({
           const element = ljh[i]["materialId"];
 
 
-          if (juan.standard.indexOf(ljh[i]["materialId"].slice(0, 11)) > -1 && juan.size.indexOf(ljh[i]["materialSpecification"].replace(/0/g, "")) > -1 && juan.supplier.indexOf(ljh[i]["supplier"]) > -1) {
+          if (juan.standard.indexOf(ljh[i]["materialId"].slice(0, 7)) > -1 && juan.size.indexOf(ljh[i]["materialSpecification"].replace(/0/g, "")) > -1 && juan.supplier.indexOf(ljh[i]["supplier"]) > -1) {
             console.log(ljh[i]["materialId"], ljh[i]["materialSpecification"], ljh[i]["supplier"], ljh[i]["partId"])
             that.setData({
               i,

@@ -24,10 +24,10 @@ App({
   },
 
   globalData: {
-    url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
+    // url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
     // url: "https://lotus.csvw.com/csit/pfsc-juanliao-test/",//外网公司测试链接
     // url: "http://10.122.187.143:8989/pfsc-juanliao-test/",//内网公司测试链接
-    // url: "https://yangke.work/",//外网自己的腾讯云服务器链接
+    url: "https://yangke.work/",//外网自己的腾讯云服务器链接
     // url: "http://172.28.136.13:8080/",//本地链接
     ljh: [],//零件清单
     juanliao: [],//场地上的卷料
@@ -137,6 +137,29 @@ App({
         juan.size = juan.size.replace(/X/ig, "*")
         juan.size = juan.size.replace(/0/g, "")
         juan.standard = juan.standard.replace(/\s/g, "")
+        } else if (str.indexOf("首钢") > -1) {   
+        console.log("首钢")
+        juan.supplier = "首钢"
+        let index03 = str.indexOf("期");
+        let index04 = str.indexOf("标");
+        juan.date = str.slice(index03 + 2, index04 - 1);
+        let index05 = str.indexOf("牌");
+        let index06 = str.indexOf("规");
+        juan.standard = str.slice(index05 + 3, index06 - 1);
+        let index07 = str.indexOf("格");
+        let index08 = str.indexOf("净");
+        juan.size = str.slice(index07 + 2, index08 - 1);
+        let index09 = str.indexOf("毛");
+        juan.weight = str.slice(index08 + 3, index09 - 1);
+        let index10 = str.indexOf("捆");
+        let index11 = str.indexOf("层");
+        juan.coilnumber = str.slice(index10 + 4, index11 - 2);
+        // console.log(juan)
+        juan.weight = juan.weight.replace(/\./ig, "")
+        juan.size = juan.size.replace(/XC/ig, "")
+        juan.size = juan.size.replace(/X/ig, "*")
+        juan.size = juan.size.replace(/0/g, "")
+        juan.standard = juan.standard.replace(/\s/g, "")       
         } else if (str.indexOf("POSCO") > -1) {    
           console.log("浦项")                                    //浦项
           let index01 = str.indexOf("POSCO");
