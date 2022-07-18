@@ -1,0 +1,809 @@
+// const { object } = require("assert-plus");
+var dayjs = require('../../miniprogram_npm/miniprogram_npm/dayjs/index')
+var app = getApp()
+const wx2 = require('../../utils/request.js') //添加引用
+const db = wx.cloud.database()
+Page({
+
+  /**
+   * 页面的初始数据
+   */
+  data: {
+    list: [{
+        name: '计划',
+        id: 0
+      },
+      {
+        name: '入库',
+        id: 1,
+
+      },
+      {
+        name: '出库',
+        id: 2
+      },
+      {
+        name: '材料',
+        id: 3
+      },
+    ],
+    slideButtone: [{
+        type: 'wdefault',
+        text: '置顶',
+        extClass: 'test',
+        src: '/page/weui/cell/icon_del.svg', // icon的路径
+      },
+      {
+        type: 'warn',
+        // type: 'wdefault',
+        text: '退料',
+        extClass: 'test',
+        src: '/page/weui/cell/icon_del.svg', // icon的路径
+      }
+    ],
+    xiala: false,
+    inx: 1,
+    parts_plan: [],
+    shuliang: 0,
+    liaojia_erweima: '',
+    checked: false,
+    checkeds:false
+  },
+  shifoutuiliao:function (e) {
+    console.log(e.detail.value)
+    this.setData({
+      checkeds:e.detail.value
+    })
+
+  },
+  asd: function (e) {
+    this.setData({
+      inx: e.currentTarget.dataset.id,
+    });
+
+    console.log(e.currentTarget.dataset.id);
+  },
+  sousuo: function () {
+    wx.navigateTo({
+      url: '/pages/demo1/demo1',
+
+    })
+
+  },
+  /**
+   * 生命周期函数--监听页面加载
+   */
+  onLoad: function (options) {
+    wx.hideShareMenu()
+    var ar = getApp()
+    var parts_plan = []
+    var dds
+    for (let i = 0; i < 20; i++) {
+      if (i % 2 == 1) {
+        parts_plan = parts_plan.concat({
+          name: '5TA 823 155B',
+          plan_number: 3000,
+          weight: 11.841,
+          date: '二日',
+          sdate: '三日'
+        })
+      } else {
+
+        parts_plan = parts_plan.concat({
+          name: '18D 823 105B',
+          plan_number: 5000,
+          weight: 11.841,
+          date: '一日',
+          sdate: '一中'
+        })
+
+      }
+      this.setData({
+        parts_plan
+      })
+    }
+    // if(ar.globalData.ljh === undefined){
+    //   return
+    //       }
+    // console.log(ar.globalData.ljh)
+    // ar.globalData.ljh.forEach(ele => {
+
+    //   if(ele["partId"] === ar.globalData.openjuanliao[0].name){
+    //     console.log(ele["maxStack"])
+    //     dds = ele["maxStack"]
+    //     return
+    //   }
+    // });
+    // this.setData({
+    //   ljh:ar.globalData.openjuanliao,
+    //   dds
+    // })
+    console.log(ar.globalData.ljh)
+    this.huoqulp()
+  },
+  // resets: function () {
+  //   //   this.setData({
+  //   //     shuliang:0
+  //   //  })
+  //   const db = wx.cloud.database()
+  //   const _ = db.command
+  //   var that = this
+  //   app.huoqulp("sheet", {state:"料片"}).then(res => {
+  //     console.log(res)
+  //     that.setData({
+  //       liaopian:res
+  //     })
+  //   })
+
+  // },
+
+  zuidadds: function () {
+
+    console.log(app.globalData.ljh)
+    this.setData({
+      shuliang: this.data.dds["maxStack"]
+    })
+  },
+  huoqulp: async function () {
+    var dds;
+    // app.huoquqd()
+    var that = this
+    // app.huoqulp("sheet", {
+    //   state: "料片"
+    // }).then(res => {
+    //   console.log(res)
+    //   res.forEach(ele => {
+    //     ele.time = dayjs(ele.time).format("YYYY-MM-DD HH:mm:ss")
+    //     ele.record.forEach(ela => {
+    //       ela.time = dayjs(ela.time).format("YYYY-MM-DD HH:mm:ss")
+    //     });
+    //   });
+    //   that.setData({
+    //     liaopian: res,
+    //     xiala: false
+    //   })
+    // })
+    var dada = await app.chaojifenlei("order/getProducing","=","生产中") 
+
+    console.log(dada.res, dada.res.length)
+    if (dada.res.length == 0) {
+      return this.setData({
+        ljh: []
+      })
+    }
+    app.globalData.ljh.forEach(ele => {
+      if (ele["partId"] === dada.res[0].name) {
+        console.log(ele["maxStack"])
+        dds = ele
+        return
+      }
+    });
+
+    this.setData({
+      ljh: dada.res,
+      xiala:false,
+      dds
+    })
+    console.log(this.data.dds)
+  },
+  liaojiasaoma: function () {
+    var that = this
+
+    wx.scanCode({
+      onlyFromCamera: true,
+      success(res) {
+        try {
+          var data = JSON.parse(res.result)
+          console.log(data.number)
+          if (data.number === undefined) {
+            throw ("没有找到number对象")
+          }
+          that.setData({
+            liaojia_erweima: data.number
+          })
+          wx.showToast({
+            icon: 'success',
+            title: '扫码成功'
+          })
+
+          //   let txt =res.result.replace(/[^A-Za-z0-9]/ig,"")
+          //  that.gjh(txt)
+          // that.setData({
+          //   liaojiaerweima: JSON.parse(res.result)
+          // })
+          console.log(data)
+        } catch (a) {
+          console.log(a)
+          wx.showToast({
+            icon: 'error',
+            title: '扫码失败'
+          })
+        }
+        console.log(res.result)
+        // console.log(data)
+      }
+    })
+  },
+  yanzhen: function (e) {
+    console.log(e)
+    var shuliang = Number(e.detail.value)
+    this.setData({
+      shuliang
+    })
+  },
+  jisuantijiao: async function (e) {
+    var that = this
+    var data = e.detail.value
+    console.log(e, data.partId, data.zuoyou, this.data.dds["isPair"])
+    if (this.data.dds["isPair"]) {
+      var k = app.zuoyouchaifen(data.partId, data.zuoyou)
+    } else {
+      var k = this.data.dds["partId"]
+    }
+    console.log(k)
+    // const db = wx.cloud.database()
+    // const _ = db.command
+    console.log(e.detail.value, k)
+    for (const key in data) {
+      if (data.hasOwnProperty.call(data, key)) {
+        const element = data[key];
+        if (element == "" || data.quantity == 0) {
+          console.log(key, element)
+          wx.showToast({
+            icon: 'error',
+            title: '请填写完整信息'
+          })
+          return
+        }
+      }
+    }
+    wx.showLoading({
+      title: '提交中',
+    })
+    if (e.detail.value === "") { //?????????
+    }
+    var dada = await app.chaojifenlei("getMian","=",data.coilId,"gjh")
+    console.log(data,dada)
+    if (dada.res.length===1&&dada.res[0].single.shengyu === this.data.ljh[0].single.shengyu){//本地数据与服务器数据做对比,防止数据不是最新的.
+    }else{
+      wx.hideLoading()
+      wx.showToast({
+        icon: 'error',
+        title: '请刷新再提交!'
+      })     
+    return      
+    }
+
+    var liaopian = new Object
+    liaopian = Object.assign({}, data)
+    if (this.data.shuliang - (liaopian.zscjs - liaopian.ljscjs) > liaopian.zscjs*0.033) {
+      wx.hideLoading()
+      wx.showToast({
+        icon: 'error',
+        title: '总数超出'
+      })
+      return
+    }
+    liaopian.zscjs = undefined
+    liaopian.ljscjs = undefined
+    liaopian.partIdT = k
+    // liaopian.time = db.serverDate()
+    liaopian.sheetSpecification = this.data.dds["sheetSpecification"]
+    liaopian.materialId = this.data.dds["materialId"];
+    // liaopian.guige = "0.00x落料片" 
+    liaopian.quantity = Number(liaopian.quantity)
+    liaopian.team = app.globalData.yh_bc
+    liaopian.user = app.globalData.yh_name
+    liaopian.type = "侧围架"
+    liaopian.sheetRecords = new Array
+    liaopian.state = "料片"
+    // liaopian.sheetRecords[0] = { time: db.serverDate(), caozuoren: app.yh_name, neirong: "生产了" + data.scjs + "件" }
+    // liaopian.sheetRecords[0] = { record: "生产了" + data.quantity + "件" }
+    liaopian.sheetRecords[0] = {
+      quantity: data.quantity
+    }
+    console.log(liaopian)
+    delete liaopian['zuoyou']
+    console.log(liaopian)
+    await wx2.requestSync(
+      app.globalData.url+"addSheet",
+      liaopian, null, 'POST').then(res => {
+      console.log(res)
+      if (res.data[1] === 1) { //代表此卷料已经生产完成
+        wx2.requestSync( //NO.4
+          app.globalData.url+"updateMian", {
+            _id: that.data.ljh[0]._id,
+            kuwei: "",
+            gjh: that.data.ljh[0].gjh,
+            record: [{
+              zt: '已完成',
+              time: '',
+              address: '生产完成，操作人：' + app.globalData.yh_name
+            }],
+            state: '已完成'
+          }, null, 'POST').then(res => { //任务成功执行的操作
+          console.log(res) //刷新待生产卷料
+          wx.request({
+            url: app.globalData.url+"order/getProducing",
+            data: {},
+            method: "GET",
+            // method:_method,
+            success: function (res) {
+              // data.openjuanliao = res.data
+              // that.globalData.openjuanliao = data.openjuanliao  
+              console.log(res)
+              if (!res.data.length) {
+                var sas = []
+                that.setData({
+                  ljh: sas
+                })
+              } else {
+                that.setData({
+                  ljh: res.data
+                })
+              }
+              //  console.log(that.globalData.openjuanliao)
+            }
+          })
+
+        })
+      } else if (res.data[1] === 0) {
+
+      }
+      wx.request({
+        url: app.globalData.url+"order/getProducing",
+        data: {},
+        method: "GET",
+        // method:_method,
+        success: function (res) {
+          // data.openjuanliao = res.data
+          // that.globalData.openjuanliao = data.openjuanliao  
+          console.log(res)
+          if (!res.data.length) {
+            var sas = []
+            that.setData({
+              ljh: sas
+            })
+            wx.hideLoading()
+            wx.showToast({
+              icon: 'success',
+              title: '暂无生产卷'
+            })
+          } else {
+            wx.hideLoading()
+            wx.showToast({
+              icon: 'success',
+              title: '提交成功'
+            })
+            that.setData({
+              ljh: res.data
+            })
+          }
+
+          //  console.log(that.globalData.openjuanliao)
+        }
+      })
+
+      this.setData({
+        checked: false,
+        shuliang: 0,
+        liaojia_erweima: ''
+      })
+
+    })
+
+
+
+
+
+
+
+
+
+
+
+
+    return
+    db.collection('sheet').add({
+        // data 字段表示需新增的 JSON 数据
+        data: liaopian
+      })
+      .then(res => {
+        if (res.errMsg === "collection.add:ok") {
+          var pfsc = []
+          var setdate = new Object
+          var shuzi = data.zscjs - data.ljscjs - liaopian.scjs
+          var shuzi1 = Number(data.ljscjs) + Number(liaopian.scjs)
+          // pfsc[0].single
+          console.log(shuzi, shuzi1, data.ljscjs, liaopian.scjs)
+          if (Number(data.ljscjs) + Number(data.scjs) >= Number(data.zscjs)) {
+
+            setdate = {
+              // ['pfsc.' + [0] + '.single.shengyu']: _.inc(-liaopian.scjs),
+              ['pfsc.' + [0] + '.single.shengyu']: 0,
+              ['pfsc.' + [0] + '.record']: _.push({
+                zt: '已生产料片',
+                time: this.timefun(true),
+                address: 'huanhang本次生产料片' + liaopian.scjs + '件，整卷已全部生产完成，累计生产了' + shuzi1 + '件，总盈亏' + -shuzi + '件。操作人：' + app.globalData.yh_name
+              }),
+              ['pfsc.' + [0] + '.single.yingkui']: shuzi,
+              ['pfsc.' + [0] + '.state']: "已完成",
+            }
+          } else if (Number(data.ljscjs) + Number(data.scjs) < Number(data.zscjs)) {
+            setdate = {
+              ['pfsc.' + [0] + '.single.shengyu']: _.inc(-liaopian.scjs),
+              // ['pfsc.' + [0] + '.single.shengyu']:0,
+              ['pfsc.' + [0] + '.record']: _.push({
+                zt: '已生产料片',
+                time: this.timefun(true),
+                address: 'huanhang本次生产料片' + liaopian.scjs + '件，剩余卷料可生产料片' + shuzi + '件，操作人：' + app.globalData.yh_name
+              }),
+              ['pfsc.' + [0] + '.single.yingkui']: shuzi
+            }
+
+
+            // if(Number(data.zscjs) - Number(data.ljscjs) + Number(data.scjs) < 51){
+            //    wx.showModal({
+            //     title: '提示',
+            //     content: '此卷已生产完成请点击确定',
+            //     success(res) {
+            //       if (res.confirm) {
+            //         console.log('用户点击确定')
+            //          setdate = {
+            //           // ['pfsc.' + [0] + '.single.shengyu']: _.inc(-liaopian.scjs),
+            //           ['pfsc.' + [0] + '.single.shengyu']:0,
+            //           ['pfsc.' + [0] + '.record']: _.push({ zt: '已生产料片', time: this.timefun(true), address: 'huanhang本次生产料片' + liaopian.scjs + '件，整卷已全部生产完成，累计生产了'+ shuzi1 +'件，总盈亏'+ -shuzi +'件。操作人：' + app.globalData.yh_name }),
+            //           ['pfsc.' + [0] + '.single.yingkui']:shuzi,
+            //           ['pfsc.' + [0] + '.state']:"已完成",
+            //         }
+
+            //       } else if (res.cancel) {
+            //         console.log('用户点击取消')
+            //          setdate = {
+            //           ['pfsc.' + [0] + '.single.shengyu']: _.inc(-liaopian.scjs),
+            //           // ['pfsc.' + [0] + '.single.shengyu']:0,
+            //           ['pfsc.' + [0] + '.record']: _.push({ zt: '已生产料片', time: this.timefun(true), address: 'huanhang本次生产料片' + liaopian.scjs + '件，剩余卷料可生产料片' + shuzi + '件，操作人：' + app.globalData.yh_name }),
+            //           ['pfsc.' + [0] + '.single.yingkui']:shuzi
+            //         }
+
+            //       }
+            //     }
+            //   })
+            // }else{
+            //  setdate = {
+            //   ['pfsc.' + [0] + '.single.shengyu']: _.inc(-liaopian.scjs),
+            //   // ['pfsc.' + [0] + '.single.shengyu']:0,
+            //   ['pfsc.' + [0] + '.record']: _.push({ zt: '已生产料片', time: this.timefun(true), address: 'huanhang本次生产料片' + liaopian.scjs + '件，剩余卷料可生产料片' + shuzi + '件，操作人：' + app.globalData.yh_name }),
+            //   ['pfsc.' + [0] + '.single.yingkui']:shuzi
+            // }
+
+            // }
+
+
+          }
+          wx.showLoading({
+            title: '添加中...',
+          })
+          db.collection('mian').where({
+              _id: "notdelete"
+            })
+            .update({
+              data: setdate,
+              success: function (res) {
+                if (setdate['pfsc.' + [0] + '.state'] === '已完成') {
+                  db.collection('mian').where({
+                    _id: "notdelete"
+                  }).get().then(res => {
+                    let lsdata = res.data[0].pfsc[0]
+                    db.collection('mian').add({
+                      data: res.data[0].pfsc[0],
+                      success: function (res) {
+                        db.collection('mian').where({
+                            _id: _.eq("notdelete")
+                          })
+                          .update({
+                            data: {
+                              pfsc: _.pull({
+                                _id: lsdata._id
+                              })
+                            },
+                            success: function (res) {
+                              console.log(res, "删除完成")
+                              wx.hideLoading()
+                              wx.showToast({
+                                title: '添加成功',
+                              })
+                              // that.huoqulp()
+                              return
+                            }
+                          })
+                      }
+                    })
+                    console.log(res.data[0].pfsc[0])
+
+                  })
+                }
+                wx.hideLoading()
+                wx.showToast({
+                  title: '添加成功',
+                })
+                console.log(setdate['pfsc.' + [0] + '.state'])
+                // console.log(res,setdate.pfsc[0].state)
+              }
+            })
+          // luru.record = [{ zt: '运输中', time: dayjs(Date()).format("YYYY-MM-DD HH:mm:ss"), address: '仓库已发出，此卷料可生产'+ luru.single.zongshu +'件，操作人：'+i.globalData.yh_name }]   
+          // luru.time = dayjs(Date()).format("YYYY-MM-DD HH:mm:ss")
+          // luru._id = res._id         
+          // const eventChannel = this.getOpenerEventChannel()
+          // eventChannel.emit('tpdate', luru);
+        } else {
+          wx.showToast({
+            title: '添加失败',
+          })
+        }
+        // console.log(res)
+      }).then()
+    this.huoqulp()
+  },
+
+  click: function (e) {
+    console.log(e.currentTarget.dataset.id)
+    var id = e.currentTarget.dataset.id
+    var parts_plan = this.data.parts_plan
+    var sum = parts_plan[id].plan_number * parts_plan[id].weight
+    wx.reLaunch({
+      url: '/pages/ceshi/ceshi?inx=1&name=' + parts_plan[id].name + '&plan=' + sum
+    })
+  },
+
+  resets: function (e) {
+    console.log(e)
+    console.log(this.data)
+    this.setData({
+      checked: false,
+      liaojia_erweima:'',
+      shuliang:''
+
+    })
+  },
+  liaopianlvli: function (e) {
+    var that = this
+    var variable = e.currentTarget.dataset.var
+    if (variable === "openjuanliao") {
+      var juan = "juan"
+    } else {
+      var juan = undefined
+    }
+    // console.log(e.currentTarget.dataset.var)
+    // for (var h in this.data.faliao) {
+    for (var h in this.data[variable]) {
+      if (h == e.currentTarget.dataset.id) {
+        var k = h
+        // console.log(h)
+        // console.log(this.data[variable][h].name)
+
+        wx.navigateTo({
+          url: '/pages/liaopianlvli/liaopianlvli',
+          events: {
+            // 为指定事件添加一个监听器，获取被打开页面传送到当前页面的数据
+            acceptDataFromOpenedPage: function (data) {
+              console.log(data)
+              // for (var ne in this.data[data.juan]) {
+              //   if(ne._id === data.data){
+              //   }
+              // }
+              var juju = that.data[data.juan]
+              for (let ne = 0; ne < juju.length; ne++) {
+                // const element = array[ne];
+                if (juju[ne]._id === data.data) {
+                  juju.splice(ne, 1)
+                  break
+                }
+              }
+              that.setData({
+                [data.juan]: juju
+              })
+            },
+            someEvent: function (data) {
+              // console.log(data)
+            }
+          },
+          success: function (res) {
+            // 通过eventChannel向被打开页面传送数据
+            res.eventChannel.emit('acceptDataFromOpenerPage', {
+              data: that.data[variable][k],
+              juan: variable
+            })
+          }
+        })
+      }
+    }
+  },
+  snv:function (e) {
+   
+   this._values = e.detail.value
+    console.log(e,"snv",this._values)
+  },
+  stv :function(e) {
+    console.log(e,"stv") 
+  },
+  liaojiachaxun:function (e) {
+    var that = this
+    console.log(e,"查询",this._values)
+    var nmb = this._values
+    if(!nmb){
+      wx.showToast({
+        icon: 'success',
+        title: '请输入料架号'
+      }) 
+      return  
+     }
+    // return
+    wx2.requestSync(
+      app.globalData.url+"getSheetByShelf", {
+        // table:"mian",
+        shelfId: nmb
+      }, null, 'GET').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+      console.log(res.data)
+       var sheet = res.data[0]
+       if(res.data.length===0){
+        wx.showToast({
+          icon: 'success',
+          title: '料架为空'
+        }) 
+        return  
+       }
+      wx.showToast({
+        icon: 'success',
+        title: '查询成功'
+      })
+      that.setData({
+        sheet
+      })
+    })
+  },
+  liaopiansaoma: function () {
+    var that = this
+    wx.scanCode({
+      onlyFromCamera: true,
+      success(res) {
+        try {
+          var data = JSON.parse(res.result)
+          console.log(data.number)
+          if (data.number === undefined) {
+            throw ("没有找到number对象")
+          }
+         wx2.requestSync(
+          app.globalData.url+"getSheetByShelf", {
+              // table:"mian",
+              shelfId: data.number
+            }, null, 'GET').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+            console.log(res)
+             var sheet = res.data[0]
+            wx.showToast({
+              icon: 'success',
+              title: '扫码成功'
+            })
+            that.setData({
+              sheet
+            })
+          })
+        } catch (a) {
+          console.log(a)
+          wx.showToast({
+            icon: 'error',
+            title: '扫码失败'
+          })
+        }
+      }
+    })
+
+
+
+  },
+  chukutijiao:function (a) {
+     console.log(a)  
+   var liaopianchuku = a.detail.value
+    for (const key in liaopianchuku) {
+      if (Object.hasOwnProperty.call(liaopianchuku, key)) {
+        const element = liaopianchuku[key];
+        if (element == "" || liaopianchuku.quantity == 0) {
+          console.log(key, element)
+          wx.showToast({
+            icon: 'error',
+            title: '请填写完整信息'
+          })
+          return
+        }
+      }
+    }
+if (this.data.sheet.quantity- Math.abs(liaopianchuku.quantity) <= 0){
+  wx.showToast({
+    icon: 'error',
+    title: '退料数有误'
+  })
+  return
+}
+if(this.data.checkeds){
+ var shengchanshuliang = liaopianchuku.quantity
+}else{
+  var shengchanshuliang = this.data.sheet.quantity
+}
+console.log(shengchanshuliang)
+// return
+   wx2.requestSync(
+    app.globalData.url+"stockOutSheet", {
+      shelfId: liaopianchuku.shelfId,
+      quantity:shengchanshuliang
+    }, null, 'GET').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+    console.log(res)
+
+  })
+  },
+  /**
+   * 生命周期函数--监听页面初次渲染完成
+   */
+  onReady: function () {
+    let gd = wx.getSystemInfoSync().windowHeight;
+    let kd = wx.getSystemInfoSync().windowWidth;
+    let wid = kd / 750
+    console.log("高度",gd,"宽度",kd)
+    this.setData({
+      wid,
+      gd,
+      // 'h[0]': gd - 153*wid,
+      // 'h[1]': gd - 724*wid,
+      // 'h[2]': (gd - 196*wid)/2,
+      'h[0]': gd - 168 * wid,
+      'h[1]': gd - 250 * wid
+    });
+  },
+  /**
+   * 生命周期函数--监听页面显示
+   */
+  onShow: function () {
+    this.huoqulp()
+  },
+  /**
+   * 生命周期函数--监听页面隐藏
+   */
+  onHide: function () {
+
+  },
+
+  /**
+   * 生命周期函数--监听页面卸载
+   */
+  onUnload: function () {
+
+  },
+
+  /**
+   * 页面相关事件处理函数--监听用户下拉动作
+   */
+  onPullDownRefresh: function () {
+
+  },
+
+  /**
+   * 页面上拉触底事件的处理函数
+   */
+  onReachBottom: function () {
+
+  },
+
+  /**
+   * 用户点击右上角分享
+   */
+  onShareAppMessage: function () {
+
+  },
+  timefun: function (a) { //判断时间是否传入云数据库,如果传入云数据库那么就是db.serverDate,不是云数据库就是Date()
+
+    if (a === true) {
+      return db.serverDate()
+    } else if (a === false) {
+      return Date()
+    }
+  },
+})

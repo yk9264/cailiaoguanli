@@ -1,0 +1,75 @@
+<!--pages/zeng/zeng.wxml-->
+<!-- <text>pages/zeng/zeng.wxml</text> -->
+<form action="" catchsubmit="tianjia" data-target="Modal">  <!-- catchreset="tianjia" -->
+<!-- <view class="box1"> -->
+
+  <!-- <view>零件号:</view> -->
+  	<view class="cu-form-group">
+		<view class="title">零件号:</view>
+    <picker mode="multiSelector" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange">
+      <!-- <input class='kuang' value="{{ljh[i]['partId']}}" wx:if="{{false}}" disabled="{{false}}" name='name'></input> -->
+      <view class="picker"> {{ljh[i]['partId']}}</view>
+		</picker>
+	</view>
+
+	<view class="cu-form-group  margin-top">
+		<view class="title">规格</view>
+  <input value="{{ljh[i]['materialSpecification']}}" disabled="{{true}}" name='gg' />
+	</view>
+
+
+
+
+
+    <!--<picker mode="multiSelector" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange">
+      <input class='kuang' value="{{ljh[i]['partId']}}" disabled="{{true}}" name='name'>
+       {{ljh[i]['partId']}}
+      </input>
+    </picker>-->
+ <!-- </view> -->
+<!-- <view class="box1">
+  <view>规格:</view>
+  <input class='kuang' value="{{ljh[i]['materialSpecification']}}" name='gg' />
+</view> -->
+<view class="cu-form-group">
+  <view class="title" style="position: relative; left: 0rpx; top: -1rpx">材料牌号</view>
+  <input class='' value="{{ljh[i]['materialId']}}" disabled="{{true}}" name='clph' />
+</view>
+<view class="cu-form-group">
+  <view class="title">供应商</view>
+  <input class='' value="{{ljh[i]['supplier']}}" disabled="{{true}}" name='gys' />
+</view>
+<view class="cu-form-group">
+  <view class="title">钢卷号</view>
+  <input class='' value="{{gjh}}" focus = "{{true}}" data-id ="gjh" bindinput="yyds" type="text" name='gjh'placeholder="输入6至13位钢卷号"/>
+  <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="gjh">扫条形码</button>
+</view>
+<view class="cu-form-group">
+  <view class="title">重量</view>
+  <input class='' value="{{zl}}" data-id ="zl" type="number" name='zl' bindinput = "yyds" placeholder="输入数字"/>
+  <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫条形码</button>
+</view>
+<view class="box2">
+  <button class="cu-btn bg-orange round shadow" bindtap ="resets">清空</button>
+  <button class="cu-btn bg-orange round shadow" bindtap = "calculator">扫二维码</button>
+  <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button>
+  <!-- <button class="cu-btn bg-orange round shadow" bindtap='time' data-target="Modal">扫码</button> -->
+    <!-- <button class="cu-btn bg-orange round shadow" bindtap = "ceshi1" >测试</button> -->
+</view>
+</form>
+<view class="cu-modal {{modalName=='Modal'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">错误</view>
+      <view class="action" bindtap="hideModal">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl">
+      {{coty}}
+    </view>
+  </view>
+</view>
+<!-- <mp-slideview buttons="{{slideButtons}}" show="{{item}}" bindbuttontap="slideButtonTap" data-data="{{index}}" bindshow="show" wx:for ="{{show}}">
+   <mp-cell value="左滑可以删除" footer="说明文字"></mp-cell>
+</mp-slideview> -->

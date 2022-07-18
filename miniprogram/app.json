@@ -1,0 +1,59 @@
+{
+  "pages": [
+
+    "pages/index1/index1",
+    "pages/index2/index2",
+    "pages/ceshi/ceshi",
+    "pages/zeng/zeng",
+    "pages/wuliu/wuliu",
+    "pages/lvli/lvli",
+    "pages/user/user",  
+    "pages/yang/yang",
+    "pages/liaopian/liaopian",
+    "pages/chaxun/chaxun",
+    "pages/chaxun/jlchaxun/jlchaxun",
+    "pages/chaxun/yhchaxun/yhchaxun",
+    "pages/chaxun/yhchaxun/yhchaxun_bianji",
+    "pages/chaxun/yhchaxun/yhchaxun_denglu",
+    "pages/chaxun/lpchaxun/lpchaxun",
+    "pages/chaxun/home/home",
+    "pages/demo/demo",
+    "pages/liaopianlvli/liaopianlvli",
+    "pages/demo1/demo1",
+    "pages/liaopianchuku/liaopianchuku"
+  ],
+  "window": {
+    "backgroundColor": "#db7d12",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#db7d12",
+    "navigationBarTitleText": "材料管理系统",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color":"#bfbfbf",
+    "selectedColor":"#f39a40",
+    "list":[
+    {"pagePath":"pages/ceshi/ceshi",
+    "text":"钢卷",
+    "iconPath":"images/物流ERP系统icon (1).png",
+    "selectedIconPath":"images/物流ERP系统icon.png"},    
+    {"pagePath":"pages/liaopian/liaopian",
+      "text":"料片",
+      "iconPath":"images/匹配产品 (1).png",
+      "selectedIconPath":"images/匹配产品.png"},
+    {"pagePath":"pages/chaxun/chaxun",
+      "text":"查询",
+      "iconPath":"images/运输商查询 (1).png",
+      "selectedIconPath":"images/运输商查询.png"}
+
+    ]
+  },
+  
+  "sitemapLocation": "sitemap.json",
+  "cloud":true,
+  "useExtendedLib": {
+    "kbone": true,
+    "weui": true
+  },
+  "lazyCodeLoading": "requiredComponents"
+}

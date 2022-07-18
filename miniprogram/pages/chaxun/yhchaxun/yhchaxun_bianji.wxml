@@ -1,0 +1,63 @@
+<!--pages/zeng/zeng.wxml-->
+<!-- <text>pages/zeng/zeng.wxml</text> -->
+<form action="" catchsubmit="tianjia" data-target="Modal">  <!-- catchreset="tianjia" -->
+<!-- <view class="box1"> -->
+
+
+
+	<view class="cu-form-group  margin-top">
+		<view class="title">姓名:</view>
+  <input value="{{mian.name}}" disabled="{{disa}}" name='name' placeholder="输入姓名" />
+	</view>
+<view class="cu-form-group">
+  <view class="title" style="position: relative; left: 0rpx; top: -1rpx">工号:</view>
+  <input class='' value="{{mian.gonghao}}" disabled="{{disa}}" name='gonghao' placeholder="输入工号" />
+</view>
+<view class="cu-form-group">
+  <view class="title">工段:</view>
+  <input class='' value="{{mian.gongduan}}" type="text" disabled="{{disa}}" name='gongduan' placeholder="输入所在工段" />
+</view>
+<view class="cu-form-group">
+  <view class="title">班次:</view>
+  <input class='' value="{{mian.banci}}" focus = "{{false}}" type="text" disabled="{{disa}}" name='banci'placeholder="输入A班或者B班"/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="gjh">扫码</button> -->
+</view>
+<view class="cu-form-group">
+  <view class="title">权限:</view>
+  <input class='' value="{{mian.quanxian}}" type="number" disabled="{{disa}}" name='quanxian'  placeholder="输入权限等级"/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+</view>
+<view class="box2" wx:if="{{!disa}}">
+  <button class="cu-btn bg-orange round shadow" bindtap ="resets">清空</button>
+  <!-- <button class="cu-btn bg-orange round shadow" bindtap = "calculator">扫一扫</button> -->
+  <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button>
+  <!-- <button class="cu-btn bg-orange round shadow" bindtap='time' data-target="Modal">扫码</button> -->
+</view>
+</form>
+<view class="cu-modal {{modalName=='Modal'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">错误</view>
+      <view class="action" bindtap="hideModal">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl">
+      {{coty}}
+    </view>
+  </view>
+</view>
+<view class="des" style="">卷料出库 权限为64</view>
+<view class="des">上传卷料 权限为32</view>
+<view class="des">实验室登记 权限为16</view>
+<view class="des">卷料生产 权限为8</view>
+<view class="des">料片生产 权限为4</view>
+<view class="des">删除权限 权限为2</view>
+<view class="des">添加用户 权限为1</view>
+<view class="des">多权限开通累加即可</view>      
+
+
+
+
+
+

@@ -1,0 +1,28 @@
+<!-- pages/chaxun/yhchaxun/yhchaxun.wxml -->
+<!-- <text>pages/chaxun/yhchaxun/yhchaxun.wxml</text> -->
+<view class="flex state">
+    <view class="stateItem icon-pay" bindtap="ceshi">
+        <text>已登录用户</text>
+    </view>
+    <view class="stateItem icon-post" bindtap="chaxuntiaozhuan">
+        <text>添加用户</text>
+    </view>
+</view>
+<view>
+    <mp-slideview ext-class="wx_list" buttons="{{slideButtone}}" wx:for="{{items}}" bindbuttontap="massage" wx:key="item" bindshow="show" show="{{item.arr}}" data-var="items" data-index="{{index}}" bindtap="massage_info">
+        <navigator url="../../mall/home/index" hover-class="navigator-hover" style="display:block;width:100%;">
+            <view class="item">
+                <view class="item_logo">
+                    <image class="logo" src="../../chaxun/yhchaxun/yonhu.png"></image>
+                </view>
+                <view class="item_container">
+                    <text class="item_title">{{item.name}}</text>
+                    <text class="item_message">{{item.gonghao}}</text>
+                </view>
+                <view class="item_time">
+                    <text class="time">{{item.gongduan}}</text>
+                </view>
+            </view>
+        </navigator>
+    </mp-slideview>
+</view>

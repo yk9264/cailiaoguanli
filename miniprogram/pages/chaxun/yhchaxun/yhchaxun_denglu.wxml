@@ -1,0 +1,20 @@
+<!--pages/chaxun/yhchaxun/yhchaxun_denglu.wxml-->
+<view>
+    <mp-slideview ext-class="wx_list" buttons="{{slideButtone}}" wx:for="{{items}}" bindbuttontap="massage" wx:key="item" bindshow="show" show="{{item.arr}}" data-var="items" data-index="{{index}}" bindlongpress="massage_info">
+        <navigator url="../../mall/home/index" hover-class="navigator-hover" style="display:block;width:100%;">
+            <view class="item">
+                <view class="item_logo">
+                    <image class="logo" src="../../chaxun/yhchaxun/yonhu.png"></image>
+                </view>
+                <view class="item_container">
+                    <text class="item_title">{{item.name}}</text>
+                    <text class="item_message">{{item.gonghao}}</text>
+                </view>
+                <view class="item_time">
+                    <text class="time">{{item._openid}}</text>
+                </view>
+            </view>
+        </navigator>
+    </mp-slideview>
+</view>
+

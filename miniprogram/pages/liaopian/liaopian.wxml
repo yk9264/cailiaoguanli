@@ -1,0 +1,176 @@
+<view class="list">
+  <view class="name {{index==inx?'tap-on':''}}" wx:for="{{list}}" wx:key='id' bindtap="asd" data-id="{{index}}">
+    {{item.name}}
+  </view>
+</view>
+<view class="box1" hidden="{{list[0].id!=inx}}">
+  <scroll-view style="height:1050rpx" scroll-y="ture">
+    <view class="plan-item" wx:for="{{parts_plan}}" data-id="{{index}}" wx:key="*this" bindtap="click">
+      <view>
+        <text>{{item.name}}\n{{item.plan_number}}件</text>
+      </view>
+      <view>
+        <text>送料日：{{item.date}}\n大冲生产日：{{item.sdate}}</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+<view class="box2" hidden="{{list[1].id!=inx}}">
+  <view wx:if="{{ljh.length > 0}}">
+    <form action="" catchsubmit="jisuantijiao" data-target="Modal">
+      <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]}}px">
+        <!-- catchreset="tianjia" -->
+        <!-- <view class="box1"> -->
+        <!-- <view>零件号:</view> -->
+        <view class="cu-form-group">
+          <view class="title">零件号</view>
+          <input value="{{ljh[0].name}}" disabled="true" name='partId'></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">钢卷号</view>
+          <input value="{{ljh[0].gjh}}" disabled="true" name='coilId'></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">规格</view>
+          <input value="{{ljh[0].gg}}" disabled="true"></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">材料牌号</view>
+          <input value="{{ljh[0].clph}}" disabled="true"></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">实际生产件数</view>
+          <!-- <input value="{{dds['最大堆垛数']}}" placeholder="" name='scjs'></input> -->
+          <input value="{{shuliang}}" placeholder="" bindinput="yanzhen" name='quantity'></input>
+          <button class="cu-btn bg-green shadow" bindtap="zuidadds" data-id="zl">最大堆垛数</button>
+        </view>
+        <view class="cu-form-group" wx:if="{{dds['isPair']}}">
+          <view class="title">左边还是右边</view>
+          <radio-group name="zuoyou">
+            <label>
+              <radio checked="{{checked}}" value="左" />
+              左
+            </label>
+            <label>
+              <radio checked="{{checked}}" value="右" />
+              右
+            </label>
+          </radio-group>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">料架编号</view>
+          <input value="{{liaojia_erweima}}" placeholder="" name='shelfId'></input>
+          <button class="cu-btn bg-green shadow" bindtap="liaojiasaoma" data-id="zl">扫码</button>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">是否合格</view>
+          <input value="{{ljh[0].qualified.good?'合格':'不合格'}}" placeholder="" disabled="true" name=''></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">预估总生产件数</view>
+          <input value="{{ljh[0].single.zongshu}}" placeholder="" disabled="true" name='zscjs'></input>
+        </view>
+        <view class="cu-form-group">
+          <view class="title">累计生产件数</view>
+          <input value="{{ljh[0].single.zongshu - ljh[0].single.shengyu}}" disabled="true" placeholder="" name='ljscjs'></input>
+        </view>
+      </scroll-view>
+      <view class="flex">
+        <!-- <button class="cu-btn bg-orange round shadow" form-type='reset'>清空</button> -->
+        <button class="cu-btn bg-orange shadow" bindreset="resets">清空</button>
+        <button class="cu-btn bg-orange shadow" form-type="submit">确定</button>
+        <!-- <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button> -->
+      </view>
+    </form>
+  </view>
+  <scroll-view refresher-enabled="{{true}}" wx:if="{{ljh.length < 1}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{800}}rpx">
+    <view class="xiala">暂无生产卷料，请下拉刷新！</view>
+  </scroll-view>
+</view>
+<mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>
+<view class="box3" hidden="{{list[2].id!=inx}}">
+
+  <view class="box11" bindtap="gaodu">
+    <button class="cu-btn bg-orange shadow" bindtap="sousuo">料片查找</button>
+    <button class="cu-btn bg-orange shadow" bindtap="liaopiansaoma">料片扫码</button>
+  </view>
+
+
+
+
+  <!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{800}}rpx"> -->
+  <!-- <mp-slideview ext-class="kuang" buttons="{{slideButtone}}" show="{{item.arr}}" bindbuttontap="stop" bindshow="show" wx:key="time" data-data="{{index}}" data-var="liaopian" wx:for="{{liaopian}}">
+      <view class="ljbox" bindtap="liaopianlvli" data-id="{{index}}" data-var="liaopian">
+        <view class="cotone">
+          <text class="text-name">
+            零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n料片数量:{{item.scjs}} \n生产时间:{{item.record[0].time}}
+          </text>
+        </view>
+        <view class="text-wz">
+          <text>状态:{{item.state}}\n 料架号:{{item.bianhao}}</text>
+        </view>
+      </view>
+    </mp-slideview> -->
+  <form action="" catchsubmit="chukutijiao" catchreset="formReset" data-target="Modal">
+    <view class="biaodan" style="height:{{h[1]}}px"  >
+
+
+    <!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]-150}}px"> -->
+    <!-- catchreset="tianjia" -->
+    <!-- <view class="box1"> -->
+    <!-- <view>零件号:</view> -->
+    <view class="cu-form-group">
+      <view class="title">零件号</view>
+      <input value="{{sheet.partIdT}}" disabled="true" name='partIdT'></input>
+    </view>
+    <view class="cu-form-group">
+      <view class="title">钢卷号</view>
+      <input value="{{sheet.coilId}}" disabled="true" name='coilId'></input>
+    </view>
+    <view class="cu-form-group">
+      <view class="title">规格</view>
+      <input value="{{sheet.sheetSpecification}}" disabled="true"></input>
+    </view>
+    <view class="cu-form-group">
+      <view class="title">材料牌号</view>
+      <input value="{{sheet.materialId}}" disabled="true"></input>
+    </view>
+    <view class="cu-form-group">
+      <view class="title">料架编号</view>
+      <input value="{{sheet.shelfId}}" placeholder="" placeholder="输入料架编号再点击查询" data-obj-name="sheet" data-obj-key="shelfId" bindinput="snv" bindblur="stv" name='shelfId'></input>
+      <button class="cu-btn bg-green shadow" bindtap="liaojiachaxun" data-id="zl">查询</button>
+    </view>
+    <!-- <view class="cu-form-group">
+          <view class="title">是否合格</view>
+          <input value="{{sheet.qualified.good?'合格':'不合格'}}" placeholder="" disabled="true" name=''></input>
+        </view> -->
+    <view class="cu-form-group">
+      <view class="title">数量</view>
+      <input value="{{sheet.quantity}}" placeholder="" disabled="true"></input>
+    </view>
+
+    <view class="cu-form-group">
+      <view class="title">是否退料?</view>
+      <switch class="orange sm" bindchange="shifoutuiliao" checked="{{checkeds}}" ></switch>
+    </view>
+    <view class="cu-form-group" wx:if="{{checkeds}}">
+      <view class="title">生产件数</view>
+      <input value="" type="number" placeholder="" disabled="" placeholder="输入生产数量自动计算退料数" name='quantity'></input>
+    </view>
+    <!-- <view class="cu-form-group">
+          <view class="title">累计生产件数</view>
+          <input value="{{sheet.single.zongshu - sheet.single.shengyu}}" placeholder="" name='ljscjs'></input>
+        </view> -->
+    <!-- </scroll-view> -->
+  </view>
+    <view class="box11">
+      <!-- <button class="cu-btn bg-orange round shadow" form-type='reset'>清空</button> -->
+      <!-- <button class="cu-btn bg-orange shadow" bindtap="resets">清空</button> -->
+      <button class="cu-btn bg-orange shadow" form-type="reset">清空</button>
+      <button class="cu-btn bg-orange shadow" form-type="submit">确定</button>
+      <!-- <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button> -->
+    </view>
+  </form>
+  <!-- </scroll-view> -->
+</view>
+<view class="box4" hidden="{{list[3].id!=inx}}">页面开发中，敬请期待。。。</view>

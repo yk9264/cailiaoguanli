@@ -1,0 +1,316 @@
+<!--pages/ceshi/ceshi.wxml-->
+<!-- <text>pages/ceshi/ceshi.wxml</text> -->
+<view class="list" bindtap="gaodu">
+  <view class="name {{index==inx?'tap-on':''}}" wx:for="{{list}}" wx:key='id' bindtap="asd" data-id="{{index}}">
+    {{item.name}}</view>
+</view>
+<view class="box1" hidden="{{list[0].id!=inx}}">
+  <view class="box11" bindtap="gaodu">
+    <button class="cu-btn bg-orange shadow" bindtap="tiaozhuan">手动上传</button><button class="cu-btn bg-orange shadow" bindtap="shua">导入Excel</button>
+
+  </view>
+  <scroll-view scroll-y="true" refresher-enabled="{{true}}" refresher-default-style="black" refresher-triggered="{{xiala}}" show-scrollbar="{{true}}" enhanced="{{true}}" bindrefresherrefresh="huoquqd" style="height:{{h[0]}}rpx">
+
+
+    <view class="faliao" wx:for="{{faliao}}" wx:key='id' bindtap="sdd" data-id="{{index}}" data-var="faliao">
+      <movable-area class="movable-area">
+        <movable-view class="movable-view" out-of-bounds="true" direction="horizontal" x="{{mox}}" inertia="true"
+          data-demIndex="{{index}}" bindchange="handleMovableChange">
+          <view><text>零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}} \n运输时间:{{item.record[0].time}}</text></view>
+        </movable-view>
+      </movable-area>
+    </view>
+
+
+  </scroll-view>
+</view>
+
+
+
+
+<view class="box1" hidden="{{list[1].id!=inx}}">
+  <view class="djbox">
+    <button class="cu-btn bg-orange shadow" type="" bindtap = "saoma">扫码入库</button>
+    <button class="cu-btn bg-orange shadow" type="" bindtap = "tanchuang">手写入库</button>
+  </view>
+  <!-- <view class="ljbox"> -->
+     <!-- <view class="title">
+    <picker mode="selector" range="{{ljh}}" value="{{index}}" bindchange="change">
+      <view class="ljh">
+        请选择零件号:{{ljh[ljhx]}}
+      </view>
+    </picker> -->
+<view class="cu-form-group">
+		<view class="title">请选择零件号</view>
+   <picker mode="selector" range="{{ljh}}" value="{{index}}" bindchange="change">
+			<view class="picker">
+	{{ljh[ljhx]}}
+			</view>
+		</picker>
+	</view>
+
+
+
+    <!-- <button size="mini" >{{wzw[1]}}</button> -->
+  <!-- </view> -->
+  <view class="coont" style="" hidden="{{!wzw[0]}}" bindtap="ycang">点击显示库位图</view>
+  <view class="weizhidahezi" hidden="{{wzw[0]}}">
+    <view class="wzit">
+
+      <view>
+
+      </view>
+      正常卷料
+      <view class="huang">
+
+      </view>
+      待处理卷料
+      <view class="lan">
+
+      </view>
+      退料余卷
+    </view>
+    <view class="wzbox" bindtap="xshi">
+
+      <view class="wzin" style="opacity: {{value.tmd}};background-color: {{value.ys}};" wx:for="{{wz}}"
+        wx:for-item='value'>{{value.wz}}</view>
+      <!-- 这里没法用flex布局 -->
+    </view>
+  </view>
+  <view class="biaotou">
+    <view class="quanxuan">
+    <checkbox  value="" checked="{{wzw[2]}}" bindtap="quanxuan"></checkbox>
+    <text>全选</text>
+    </view>  
+    <view wx:if="{{yxjl[0]}}" >已选卷料可生产{{yxjl[1]}}件</view>
+    <!-- <button size="mini" bindtap="queding" class="quanxua">确认</button> -->
+    <button size="mini" bindtap="queding" class="cu-btn bg-green sm">确认</button>
+  </view>
+  <scroll-view scroll-y="true" refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" style="height:{{h[1]}}px">
+    <!-- <view wx:for="{{liaopian}}" wx:key="{{index}}">
+      <movable-area class="movable-area">
+        <movable-view class="movable-view" direction="horizontal">
+          <view class="touch-item {{item.isTouchMove ? 'touch-move-active' : ''}}" data-index="{{index}}" bindtap="sad"
+            bindtouchstart="touchstart" bindtouchmove="touchmove">
+            <view class="content">
+              <view><text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text></view>
+              <view class="text-wz"><text>库位:{{item.kuwei}}\n 状态:{{item.zhuangtai}}</text></view>
+            </view>
+            <view class="del" catchtap="del" data-index="{{index}}">
+              删除
+            </view>
+          </view>
+        </movable-view>
+      </movable-area>
+    </view> -->
+    <!-- ------------------------------------------------------------------------------------ -->
+     <checkbox-group bindchange="duoxuan">
+    <view class="cone" wx:for="{{liaopian}}" wx:key="{{index}}"> 
+     <checkbox class="round" value="{{index}}"  checked="{{item.checked}}"/>  
+     <view class="ljbox" bindtap="sdd" data-id="{{index}}" data-var="liaopian">
+    <view class="cotone">
+    
+        <!--  <view class=""> -->
+          <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text>
+         <!-- </view> -->  
+    </view>
+    <view class="text-wz">
+      <text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text>
+    </view>
+ 
+  </view>
+      <!-- <view class="content">
+        <view class="cone">
+          <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text></view>
+        <view class="text-wz"><text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text></view>
+      </view> -->
+    </view>
+      </checkbox-group>
+  </scroll-view>
+</view>
+<view class="box1" hidden="{{list[2].id!=inx}}">
+
+  <view>
+    待生产卷料
+  </view>
+    <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{450}}rpx">
+    <!-- <checkbox-group bindchange="">
+    <label wx:for="{{daiscone}}" wx:key="{{index}}"> 
+      <view class="content">
+        <view>
+          <checkbox value="{{index}}"  checked="{{item.checked}}"/>
+          <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text>
+        </view>
+        <view class="text-wz"><text>库位:{{item.kuwei}}\n 状态:{{item.zhuangtai}}</text></view>
+      </view>
+    </label>
+      </checkbox-group>  -->
+      <view class="cone" wx:for="{{openjuanliao}}" wx:key="{{index}}"> 
+        <checkbox class="round" value="{{index}}"  checked="{{item.checked}}"/>  
+        <view class="ljbox" bindtap="sdd" data-id="{{index}}" data-var="openjuanliao">
+       <view class="cotone">
+       
+           <!--  <view class=""> -->
+             <text class="text-name">零件号:{{item.gaoji}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text>
+            <!-- </view> -->  
+       </view>
+       <view class="text-wz">
+         <text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text>
+       </view>
+    
+     </view>
+         <!-- <view class="content">
+           <view class="cone">
+             <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text></view>
+           <view class="text-wz"><text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text></view>
+         </view> -->
+       </view>
+  </scroll-view>
+    
+  <button bindtap="tiaozhuan">跳转页面</button>
+    <!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{450}}rpx">
+
+      <view class="cone" wx:for="{{daiscone}}" wx:key="{{index}}"> 
+        <checkbox class="round" value="{{index}}"  checked="{{item.checked}}"/>  
+        <view class="ljbox" bindtap="sdd" data-id="{{index}}" data-var="daiscone">
+       <view class="cotone">
+             <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text>
+       </view>
+       <view class="text-wz">
+         <text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text>
+       </view>
+     </view>
+       </view>
+  </scroll-view> -->
+<!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{450}}rpx">
+<mp-slideview buttons="{{slideButtons}}" show="{{true}}" bindbuttontap="slideButtonTap" bindshow="show" data-data="{{index}}" wx:for ="{{daiscone}}">
+   <mp-cell value="左滑可以删除" footer="说明文字"></mp-cell>
+</mp-slideview>
+ </scroll-view> -->
+ <!-- <mp-slideview buttons="{{slideButtons}}" show="{{true}}">haha</mp-slideview> -->
+<mp-slideview buttons="{{slideButtons}}" show="{{item}}" bindbuttontap="slideButtonTap" data-data="{{index}}" bindshow="show" wx:for ="{{show}}">
+   <mp-cell value="左滑可以删除" footer="说明文字"></mp-cell>
+</mp-slideview>
+
+
+
+</view>
+<view class="box1" hidden="{{list[3].id!=inx}}">
+  <text>
+    材料性能查询
+  </text>
+
+</view>
+<view wx:if="{{list[3].id==inx}}">
+  <mp-slideview buttons="{{slideButtons}}" show="{{item}}" bindbuttontap="slideButtonTap" data-data="{{index}}" bindshow="show" wx:for ="{{show}}">
+   <mp-cell value="左滑可以删除" footer="说明文字"></mp-cell>
+</mp-slideview>
+</view>
+<view class="cu-modal {{modalName=='DialogModal2'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">钢卷详细信息</view>
+      <view class="action" data-id = "X" bindtap="hide">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl">
+      <!-- Modal 内容。 -->
+      <view class='topExpress' wx:if="{{tanchuang}}">
+       <view class='topExpress-right'>
+    <view class='topExpress-right-top'>钢卷号：</view>
+    <view class='topExpress-right-middle'>零件号：</view>
+    <view class='topExpress-right-bottom'>材料牌号：</view>
+    <view class='topExpress-right-bottom'>规格：</view>
+    <view class='topExpress-right-bottom'>重量：</view>
+    <view class='topExpress-right-bottom'>供应商：</view>
+  </view>
+  <view class='topExpress-right2'>
+    <view class='topExpress-right-top'>{{record.gjh}}</view>
+    <view class='topExpress-right-middle'>{{record.name}}</view>
+    <view class='topExpress-right-bottom'>{{record.clph}}</view>
+    <view class='topExpress-right-bottom'>{{record.gg}}</view>
+    <view class='topExpress-right-bottom'>{{record.zl}}kg</view>
+    <view class='topExpress-right-bottom'>{{record.gys}}</view>
+  </view>
+  </view>
+
+    </view>
+    <view class="cu-bar bg-white">
+      <view class="action margin-0 flex-sub text-green " data-id = "扫码入库" bindtap="hide">
+       <!-- <text class="cuIcon-moneybag"></text> -->
+        扫码入库</view>
+      <!-- <view class="action margin-0 flex-sub  solid-left" data-id = "取消" bindtap="hide">取消</view> -->
+      <view class="action margin-0 flex-sub text-green solid-left" data-id = "手选库位" bindtap="hide">手选库位</view>
+    </view>
+  </view>
+</view>
+
+
+<view class="cu-modal {{modalName=='DialogModal1'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">提示</view>
+      <view class="action" bindtap="hideModal">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl" wx:if="{{!tantan}}">
+        {{coty}} 
+    </view>
+    <view class="padding-xl" wx:if="{{tantan}}">
+        {{tanxan}}<input type="text" value="{{tantantxt}}" bindinput="ydfz" style="border: 2rpx solid #ddd"/>
+    </view>
+    <view class="cu-bar bg-white justify-end">
+      <view class="action">
+        <button class="cu-btn line-green text-green" data-id = "取消" bindtap="rukucaozuo">取消</button>
+        <button class="cu-btn bg-green margin-left" data-id = "确定" bindtap="rukucaozuo">确定</button>
+
+      </view>
+    </view>
+  </view>
+</view>
+
+
+
+<view class="cu-modal bottom-modal {{modalName=='bottomModal'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white">
+      <view class="action text-green">确定</view>
+      <view class="action text-blue" bindtap="hideModal">取消</view>
+    </view>
+    <view class="padding-xl">
+     是否选择放入 {{coty}} 库位？
+    </view>
+  </view>
+</view>
+
+<view class="cu-modal {{modalName=='Modal'?'show':''}}">
+  <view class="cu-dialog">
+    <view class="cu-bar bg-white justify-end">
+      <view class="content">提示</view>
+      <view class="action" bindtap="hideModal">
+        <text class="cuIcon-close text-red"></text>
+      </view>
+    </view>
+    <view class="padding-xl">
+      {{coty}}
+    </view>
+  </view>
+</view>
+
+
+<view class="cu-modal {{modalName=='RadioModal'?'show':''}}" bindtap="hideModal">
+  <view class="cu-dialogyy" >
+    <radio-group class="block" bindchange = "top">
+      <view class="cu-list menu text-left">
+        <view class="cu-item" wx:for="{{kwz}}" wx:key>
+          <label class="flex justify-between align-center flex-sub">
+            <view class="flex-sub">{{item}}</view>
+            <radio class="round" value="{{item}}"></radio>
+          </label>
+        </view>
+      </view>
+    </radio-group>
+  </view>
+</view>

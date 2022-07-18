@@ -1,0 +1,46 @@
+<!--pages/yang/yang.wxml-->
+<view hidden="true">
+<text>pages/yang/yang.wxml</text>
+<text>编号：</text>
+<input type="number" class="shuru" bindinput="bing"></input>
+<text>内容：</text>
+<input  value="" type="text" class="shuru" bindinput="binga"></input>
+<view>
+
+
+<text>
+  要保存的编号和内容为：<br/>
+  编号：{{a}}<br/>
+  内容：{{c}}<br/>
+</text>
+</view>
+<button class="anniu" bindtap="denglu">点击保存
+</button>
+<view>
+<text>
+  录入字段的ID值为：<br/>
+  {{b}}
+</text>
+</view>
+<!-- --------------------------------------------------------------------- -->
+
+<text>请选择查询的零件号</text>
+<picker style="margin-bottom:50rpx" value="" mode="selector" range="{{lj}}"  class="shuru" bindchange="bingab" data-txt="1">
+  <view>
+    {{lj[ljhx]}}
+  </view>
+</picker>
+<!-- <picker value="" mode="selector" range="{{lj}}" value="{{1}}" class="shuru" bindchange="bingab" data-txt="2"></picker> -->
+<button class="dzt {{xg[0]==true?'tu':'ao'}}"  bindtap="chaxun" bindtouchstart="ys" bindtouchend="ys" data-id="0">点击查询</button>
+
+<button bindtouchstart="" bindtouchend="" ></button>
+<!-- <image src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/my-image.png"></image> -->
+<button class="dzt {{xg[1]==true?'tu':'ao'}}" bindtap="wode" bindtouchstart="ys" bindtouchend="ys" data-id="1">我的</button>
+<view>
+<text class="idzhi">{{openid}}</text>
+</view>
+</view><!--上面的内容隐藏-->
+<!-- <button bindtap="getlistdata">查询</button> -->
+<view class="faliao" wx:for="{{datalist}}" wx:key='_id' data-id="{{index}}">
+<text>{{item['partId']}}\n{{item['materialSpecification']}}\n{{item['materialId']}}\n{{item['quotaPer']}}</text>
+    </view>

@@ -1,0 +1,18 @@
+<!--pages/chaxun/jlchaxun/jlchaxun.wxml-->
+  <!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" data-name="生产中" data-var = "openjuanliao" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[2]}}px"> -->
+    <view>
+      <mp-slideview ext-class="kuang" buttons="{{slideButtone}}" show="{{item.arr}}" bindbuttontap="stop" bindshow="show" data-data="{{index}}" data-var="juanliao" wx:key="gjh" wx:for="{{juanliao}}">
+        <!-- <mp-cell value="左滑可以删除\n这样" footer="说明文字"></mp-cell> -->
+        <view class="ljbox" bindtap="sdd" data-id="{{index}}" data-var="juanliao">
+          <view class="cotone">
+            <text class="text-name1">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}}Kg</text>
+          </view>
+          <view class="text-wz">
+            <text>状态:{{item.state}}</text>
+            <!-- <text>库位:{{item.kuwei}}\n 状态:{{item.state}}</text> -->
+          </view>
+        </view>
+      </mp-slideview>
+    </view>
+    <view class="xiala" wx:if="{{openjuanliao.length==0}}">暂无生产卷料，请下拉刷新！</view>
+  <!-- </scroll-view> -->

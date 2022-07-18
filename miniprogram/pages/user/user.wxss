@@ -1,0 +1,15 @@
+/* pages/user/user.wxss */
+.toux{
+  width: 130rpx;
+  height: 130rpx;
+  /* margin: auto; */
+  margin: 40rpx 40rpx 10rpx 40rpx;
+  overflow:hidden;  
+  border-radius: 50%;  
+  /* box-shadow: 0 0 10px 2px #db7d12; */
+}
+.box{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

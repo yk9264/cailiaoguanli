@@ -1,0 +1,25 @@
+<!--pages/index1/index1.wxml-->
+<!-- <text>pages/index1/index1.wxml</text> -->
+<view class="logo">
+<image src="https://636c-cloud1-1goryodoc213f021-1305259550.tcb.qcloud.la/oVjhO5OFx61UoC74YkDC_YR15MrM/logo.png?sign=1253b720671feb3cc09ce9706be2faa6&t=1618280780" mode="aspectFit" class="tup"></image>
+</view>
+<view class="page_biaoti">
+		<view class="page_text">欢迎<open-data type="userNickName"></open-data>使用</view>
+		<view class="page_text1">长沙冲压材料管理系统</view>
+</view>
+<view class="toux">
+  <open-data type="userAvatarUrl" ></open-data>
+</view>
+<view class="top_contain">
+<view class="search_box">
+			<image src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/oVjhO5OFx61UoC74YkDC_YR15MrM/number.png"></image>
+			<input bindinput="keyInput" bindconfirm="search" placeholder="输入工号登录"></input>
+</view>
+<view class="search" bindtap="search">登录</view>
+</view>
+<view class="shen_title">
+            <image class="about" src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/oVjhO5OFx61UoC74YkDC_YR15MrM/about.png" />注意事项
+      </view>
+      <view class="des">1.输入工号登录，仅需一次，以后打开会自动登录。</view>
+			<view class="des">2.该小程序仅支持一个账号一台设备登录。</view>
+      <view class="des">3.对各职能人员、行车工、钳工开放登录权限。</view>

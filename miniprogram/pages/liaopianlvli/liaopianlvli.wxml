@@ -1,0 +1,39 @@
+<view class='topExpress'>
+  <!-- <view class='topExpress-left'>
+    <image src='/images/Exchange_goods_map_1.png' style='width:60rpx;height:60rpx;border-radius:50%;'></image>
+  </view> -->
+  <view class='topExpress-right'>
+    <view class='topExpress-right-top'>零件号：</view>
+    <view class='topExpress-right-middle'>钢卷号：</view>
+    <view class='topExpress-right-bottom'>材料牌号：</view>
+    <view class='topExpress-right-bottom'>料片规格：</view>
+    <view class='topExpress-right-bottom'>数量：</view>
+  </view>
+  <view class='topExpress-right2'>
+    <view class='topExpress-right-top'>{{record.partIdT}}</view>
+    <view class='topExpress-right-middle'>{{record.coilId}}</view>
+    <view class='topExpress-right-bottom'>{{record.materialId}}</view>
+    <view class='topExpress-right-bottom'>{{record.sheetSpecification}}</view>
+    <view class='topExpress-right-bottom'>{{record.quantity}}件</view>
+  </view>
+  <button wx:if="{{qx<2? true : false}}" class="cu-btn bg-green shadow" hidden="{{false}}" bindtap="onTap">
+删除
+</button>
+</view>
+<!-- ------------------------------------------------------------------------------------------- -->
+<view class="cu-timeline"  wx:for="{{record.sheetRecords}}" wx:key="*this">
+<view class="gys">
+  <view class="cu-time" wx:if="{{item.ctime !== record.record[index-1].ctime}}">{{item.ctime}}</view>
+  <view class="cu-timeo" wx:if="{{index == 0}}">生产班次：{{record.team}},操作人：{{record.user}}</view>
+  </view>
+  <view class="cu-item {{record.sheetRecords.length == index+1? 'text-blue':''}}">
+    <view class="{{record.sheetRecords.length == index+1? 'bg-blue shadow-blur':''}} content">
+      <view class="cu-capsule radius">
+        <view class="cu-tag bg-cyan">{{item.capm}}</view>
+        <view class="cu-tag line-cyan">{{item.csfm}}</view>
+      </view>
+      <view class="margin-top"><text >钢卷号:{{item.coilId}},{{item.state}}:{{item.quantity}}件</text></view>
+    </view>
+  </view>
+<!-- ------------------------------------------------------------------------------------- -->
+</view>
