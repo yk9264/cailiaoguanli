@@ -14,7 +14,19 @@ Page({
   onLoad: function (options) {
 
   },
-
+shiyan:function(e) {
+  wx.getUserProfile({
+    desc: '用于完善用户信息',
+    success: (res) => {
+    console.log(res);
+        wx.login({
+      success(res){
+console.log(res)
+      }
+    })
+    }
+  })
+},
   /**
    * 生命周期函数--监听页面初次渲染完成
    */

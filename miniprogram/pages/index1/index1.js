@@ -43,6 +43,13 @@ Page({
     var i = getApp();
     console.log(i.globalData.yh_id);
     console.log(this.data.b);
+    if(!this.data.b){
+      wx.showToast({
+        title: '请输入工号登录',
+        icon:'error'
+      })
+      return
+    }
     const db = wx.cloud.database();
     db.collection('xxoo').where({
       gonghao: this.data.b
@@ -80,6 +87,7 @@ Page({
                 this.lnitialize()
                 wx.showToast({
                   title: '登录成功',
+                  icon:'success'
                 })
                 console.log(res)
                 wx.switchTab({
@@ -89,6 +97,7 @@ Page({
             } else {
               wx.showToast({
                 title: '登录失败',
+                icon:'error'
               })
             }
             // res.data[0].name
@@ -99,12 +108,14 @@ Page({
           else {
             wx.showToast({
               title: '无登录权限',
+              icon:'error'
             })
           }
         })
       } else {
         wx.showToast({
           title: '解绑后再登录',
+          icon:'error'
         })
       }
     })

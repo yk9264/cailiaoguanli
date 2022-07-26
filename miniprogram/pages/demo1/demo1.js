@@ -17,15 +17,19 @@ Page({
     });
   },
   search: function (value) {
+    // if(!value){
+    //   return
+    // }
     var ara = new Array
     ara.push(value)
+    console.log(ara)
     return new Promise((resolve, reject) => (
       //   setTimeout(()=>{
       //     resolve ([{text:value,value:1},{text:'搜索结果2',value:2}])
       //   },10)
       // )
       wx2.requestSync(
-        "http://172.28.136.13:8080/getSheetByShelf", {
+        app.globalData.url+"getSheetByShelf", {
           // table:"mian",
           shelfId: value
         }, null, 'GET').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
@@ -37,7 +41,7 @@ Page({
           resolve(res.data)
         }
       }).catch(err => {
-
+console.log("错误")
         reject(err)
       })
       // wx.cloud.callFunction({
@@ -77,6 +81,33 @@ Page({
 
     // )
   },
+// search: function (value) {
+//   var ara = new Array
+//   ara.push(value)
+//   return 
+  // new Promise((resolve, reject) => (
+  //     setTimeout(()=>{
+  //       resolve ([{text:value,value:1},{text:'搜索结果2',value:2}])
+  //     },1000)
+  //   ))
+//     wx2.requestSync(
+//       "http://172.28.136.13:8080/getSheetByShelf", {
+//         // table:"mian",
+//         shelfId: value
+//       }, null, 'GET').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+//       console.log(res)
+//       for (let inx = 0; inx < res.data.length; inx++) {
+//         const element = res.data[inx];
+//         element.text = "零件号:" + element.partIdT + " 料架号:" + element.shelfId
+//         element.value = inx
+//         resolve(res.data)
+//       }
+//     }).catch(err => {
+// console.log("错误")
+//       reject(err)
+//     })
+  // ))
+// },
   selectResult: function (e) {
     wx.navigateTo({
       url: '/pages/liaopianlvli/liaopianlvli',

@@ -4,7 +4,10 @@
   </view>
 </view>
 <view class="box1" hidden="{{list[0].id!=inx}}">
-  <scroll-view style="height:1050rpx" scroll-y="ture">
+  <picker mode="multiSelector" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange">
+    <view class="picker"> {{ljh[i]['partId']}}</view>
+  </picker>
+  <!-- <scroll-view style="height:1050rpx" scroll-y="ture">
     <view class="plan-item" wx:for="{{parts_plan}}" data-id="{{index}}" wx:key="*this" bindtap="click">
       <view>
         <text>{{item.name}}\n{{item.plan_number}}件</text>
@@ -13,7 +16,7 @@
         <text>送料日：{{item.date}}\n大冲生产日：{{item.sdate}}</text>
       </view>
     </view>
-  </scroll-view>
+  </scroll-view> -->
 </view>
 <view class="box2" hidden="{{list[1].id!=inx}}">
   <view wx:if="{{ljh.length > 0}}">
@@ -167,6 +170,7 @@
       <!-- <button class="cu-btn bg-orange round shadow" form-type='reset'>清空</button> -->
       <!-- <button class="cu-btn bg-orange shadow" bindtap="resets">清空</button> -->
       <button class="cu-btn bg-orange shadow" form-type="reset">清空</button>
+      <button  class="cu-btn bg-orange shadow" bindtap="shiyan">试一下</button>
       <button class="cu-btn bg-orange shadow" form-type="submit">确定</button>
       <!-- <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button> -->
     </view>

@@ -47,7 +47,19 @@ Page({
     shuliang: 0,
     liaojia_erweima: '',
     checked: false,
-    checkeds:false
+    checkeds:false,
+    onlyarr: [[], []],
+    index2: [0, 0]
+  },
+  shiyan:function (e) {
+    wx.navigateTo({
+      url: '../user/user',
+    })
+//     wx.login({
+//       success(res){
+// console.log(res)
+//       }
+//     })
   },
   shifoutuiliao:function (e) {
     console.log(e.detail.value)

@@ -6,4 +6,7 @@
 <view class="box1">
 <open-data type="userNickName"></open-data>
 </view>
+<view>
+<button bindtap="shiyan" >试试看</button>
+</view>
 </view>
