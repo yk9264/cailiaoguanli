@@ -5,7 +5,8 @@
 </view>
 <view class="box1" hidden="{{list[0].id!=inx}}">
   <picker mode="multiSelector" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange">
-    <view class="picker"> {{ljh[i]['partId']}}</view>
+  <button bindtap="xuanzeqichushihua" >按钮</button>
+    <!-- <view class="picker"> {{ljh[i]['partId']}}</view> -->
   </picker>
   <!-- <scroll-view style="height:1050rpx" scroll-y="ture">
     <view class="plan-item" wx:for="{{parts_plan}}" data-id="{{index}}" wx:key="*this" bindtap="click">

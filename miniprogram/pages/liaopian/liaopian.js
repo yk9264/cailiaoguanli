@@ -51,15 +51,46 @@ Page({
     onlyarr: [[], []],
     index2: [0, 0]
   },
+  
   shiyan:function (e) {
-    wx.navigateTo({
-      url: '../user/user',
+    // wx.navigateTo({
+    //   url: '../user/user',
+    // })
+    var code = []
+    // var arr
+    for (let i = 0; i < app.globalData.ljh.length; i++) {
+      const ele = app.globalData.ljh[i];
+      if (code.indexOf(ele.modelCode)==-1) {
+        code.push(ele.modelCode)
+      }
+    }
+    console.log(code)
+  },
+  change:function (e) {
+    console.log(e,"change",app.globalData.ljh)
+  },
+  bindcolumnchange:function (e) {
+    console.log(e,"bind")
+    if (!e.detail.column) {
+       var inx = e.detail.value 
+    }else{
+      return
+    }
+  
+    var onlyarr = this.data.onlyarr
+    onlyarr[1] = []
+    console.log(this.data.onlyarr[0][inx].dsg)
+    app.globalData.ljh.forEach(ele => {
+      if (this.data.onlyarr[0][inx].dsg === ele.modelCode) {
+        onlyarr[1].push({dsg:ele.partId})
+        // arrs.push({dsg:ele.partId})
+      }
+    });
+    console.log()
+    this.setData({
+      // "onlyarr[1]":arrs
+      onlyarr
     })
-//     wx.login({
-//       success(res){
-// console.log(res)
-//       }
-//     })
   },
   shifoutuiliao:function (e) {
     console.log(e.detail.value)
@@ -67,6 +98,23 @@ Page({
       checkeds:e.detail.value
     })
 
+  },
+  xuanzeqichushihua:function(e){
+    var code = []
+    var arr = []
+    for (let i = 0; i < app.globalData.ljh.length; i++) {
+      const ele = app.globalData.ljh[i];
+      if (code.indexOf(ele.modelCode)==-1) {
+        code.push(ele.modelCode)
+      }
+    }
+    code.forEach(ele => {
+      arr.push({dsg:ele})
+    });
+    this.setData({
+      "onlyarr[0]":arr
+    })
+    console.log(code,arr)
   },
   asd: function (e) {
     this.setData({
@@ -288,7 +336,7 @@ Page({
 
     var liaopian = new Object
     liaopian = Object.assign({}, data)
-    if (this.data.shuliang - (liaopian.zscjs - liaopian.ljscjs) > liaopian.zscjs*0.033) {
+    if (this.data.shuliang - (liaopian.zscjs - liaopian.ljscjs) > liaopian.zscjs*0.036) {
       wx.hideLoading()
       wx.showToast({
         icon: 'error',

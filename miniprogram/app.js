@@ -26,8 +26,8 @@ App({
   globalData: {
     // url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
     // url: "https://lotus.csvw.com/csit/pfsc-juanliao-test/",//外网公司测试链接
-    url: "http://10.122.187.143:8989/pfsc-juanliao-test/",//内网公司测试链接
-    // url: "https://yangke.work/",//外网自己的腾讯云服务器链接
+    // url: "http://10.122.187.143:8989/pfsc-juanliao-test/",//内网公司测试链接
+    url: "https://yangke.work/",//外网自己的腾讯云服务器链接
     // url: "http://172.28.136.13:8080/",//本地链接
     ljh: [],//零件清单
     juanliao: [],//场地上的卷料
@@ -96,6 +96,11 @@ App({
     // app.globalData.ljh=res.result.data
     // console.log(app.globalData.ljh)
     // })
+  },
+  xuanzeqi:function (e) {
+    // onlyarr: [[], []],
+    // index2: [0, 0]
+
   },
   canshu: function (a) {     //测试函数
     console.log(a)
