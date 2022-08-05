@@ -4,10 +4,47 @@
   </view>
 </view>
 <view class="box1" hidden="{{list[0].id!=inx}}">
-  <picker mode="multiSelector" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange">
-  <button bindtap="xuanzeqichushihua" >按钮</button>
+<!-- <view class="titlet"> -->
+<view class="titlet" style="padding: 10rpx 0rpx 10rpx 0rpx;">
+<button class="cu-btn bg-orange shadow" bindtap="plan_delete">一键删除</button>
+<button class="cu-btn bg-orange shadow" bindtap="plan_select">{{plan_bool[0]}}</button>
+<button class="cu-btn bg-orange shadow" bindtap="plan_save">保存计划</button>
+</view>
+<form>
+<view wx:for="{{titlearr}}" wx:key="ljh">
+  <view class="titlet" style=" padding: 10rpx 0rpx 10rpx 0rpx;border-top: #ddd 1rpx solid;" >
+  <view style="width: 300rpx;">{{item.ljh}}</view>
+  <view style="width: 100rpx;">{{item.num}}</view>
+  <view style=" width: 113rpx; height: 64rpx;">
+  <button class="cu-btn bg-olive shadow" data-inx="{{index}}" bindtap="plan_insert" wx:if="{{plan_bool[1]}}">插入</button>
+  </view>
+  <view style=" width: 113rpx; height: 64rpx;">
+  <button class="cu-btn bg-red shadow" data-inx="{{index}}" bindtap="plan_delete" wx:if="{{plan_bool[1]}}" >删除</button>
+  </view>
+  </view>
+  <view class="titlet" animation = "{{animationdata}}"   wx:if="{{item.ins}}" style="border-top: #ddd 1rpx solid;" >
+    <!-- <view class="title">零件号 </view> -->
+    <picker bindtap="xuanzeqichushihua" mode="multiSelector" style="width: 300rpx;" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange"> {{onlyarr[1][index2[1]].dsg}}
+  </picker>        
+          <input style="width: 100rpx;background-color: antiquewhite;" bindinput="plan_input"  model:value="{{text_pand}}"></input>
+          <button class="cu-btn bg-olive shadow" bindtap="plan_remarks" data-id="zl">备注</button>
+          <button class="cu-btn bg-green shadow" bindtap="plan_add" data-id="zl">添加</button>
+  </view>
+ </view> 
+  <view class="titlet">
+    <view class="title">零件号 </view>
+    <picker bindtap="xuanzeqichushihua" mode="multiSelector" style="width: 300rpx;" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange"> {{onlyarr[1][index2[1]].dsg}}
+  </picker>        
+          <input style="width: 200rpx;background-color: antiquewhite;" bindinput="plan_input"  model:value="{{text_pand}}"></input>
+          <button class="cu-btn bg-green shadow" bindtap="plan_add" data-id="zl">添加</button>
+  </view>
+<!-- <button>是</button> -->
+  </form>
+<!-- </view> -->
+
+  <!-- <button bindtap="xuanzeqichushihua" >按钮</button> -->
     <!-- <view class="picker"> {{ljh[i]['partId']}}</view> -->
-  </picker>
+ 
   <!-- <scroll-view style="height:1050rpx" scroll-y="ture">
     <view class="plan-item" wx:for="{{parts_plan}}" data-id="{{index}}" wx:key="*this" bindtap="click">
       <view>
@@ -91,7 +128,6 @@
     <view class="xiala">暂无生产卷料，请下拉刷新！</view>
   </scroll-view>
 </view>
-<mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>
 <view class="box3" hidden="{{list[2].id!=inx}}">
 
   <view class="box11" bindtap="gaodu">
@@ -178,4 +214,8 @@
   </form>
   <!-- </scroll-view> -->
 </view>
-<view class="box4" hidden="{{list[3].id!=inx}}">页面开发中，敬请期待。。。</view>
+<view class="box4" hidden="{{list[3].id!=inx}}">
+  <mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>
+页面开发中，敬请期待。。。
+
+</view>

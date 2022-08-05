@@ -17,7 +17,8 @@ Page({
     wx.showLoading({
       title: '加载中',
     })
-    var dada = await app.chaojifenlei("getMian" ,"=","已完成")
+    // var dada = await app.chaojifenlei("getMian" ,"=","已完成")
+       var dada = await app.chaojifenlei("getMian" ,"=","已完成")
     wx.hideLoading()
     this.setData({
       juanliao:dada.res

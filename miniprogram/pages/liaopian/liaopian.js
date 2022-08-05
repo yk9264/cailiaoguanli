@@ -41,17 +41,100 @@ Page({
         src: '/page/weui/cell/icon_del.svg', // icon的路径
       }
     ],
+    
+    titlearr:[{ljh:"18D",num:"5000",ins:false},{ljh:"19D",num:"5000",ins:false},{ljh:"20D",num:"5000",ins:false}],
     xiala: false,
     inx: 1,
+    text_pand:'',
     parts_plan: [],
     shuliang: 0,
     liaojia_erweima: '',
     checked: false,
     checkeds:false,
-    onlyarr: [[], []],
+    plan_bool:["计划编辑",false],
+    onlyarr: [[], [{dsg:"零件号"}]],
     index2: [0, 0]
   },
-  
+  plan_remarks:function (e) {   //计划备注
+    
+  },
+  plan_insert:function (e) { //计划插入
+    console.log(e)
+    var i = e.target.dataset.inx
+    var titlearr = this.data.titlearr
+    console.log(i,titlearr)
+    // return
+   for (let index = 0; index < titlearr.length; index++) {
+     const element = titlearr[index];
+     if (index === i) {
+       element.ins = true
+     }else{
+      element.ins = false
+     }
+   }
+    this.inx = i
+    this.setData({
+      titlearr
+    })
+  },
+  plan_delete:function (e) {
+    console.log(e)
+    if(e.target.dataset.inx===undefined){
+      this.setData({
+        titlearr:[]
+      })
+      return
+    }
+    var i = e.target.dataset.inx
+    var titlearr = this.data.titlearr
+    console.log(i,titlearr)
+    // return
+    titlearr.splice(i,1)
+    this.setData({
+      titlearr
+    })
+  },
+  plan_select:function (e) {
+    var titlearr = this.data.titlearr
+    titlearr.forEach(element => {
+      element.ins = false
+    });
+    this.setData({
+      "plan_bool[1]":this.data.plan_bool[1]? false:true,
+      "plan_bool[0]":this.data.plan_bool[1]? "计划编辑":"退出编辑",
+      titlearr
+    })
+  },
+  plan_input:function (params) {},
+  plan_add:function (e) {
+    var titlearr = this.data.titlearr
+    if (this.data.onlyarr[1][0].dsg==="零件号"||this.data.text_pand === "") {
+      wx.showToast({
+        icon: 'error',
+        title: '请填写完整信息'
+      })
+      // console.log("没选择",this.data.onlyarr[1][0].dsg)
+      return
+    }
+    titlearr.splice(this.inx+1,0,{
+      ljh:this.data.onlyarr[1][this.data.index2[1]].dsg,
+      num:this.data.text_pand
+    })
+    titlearr.forEach(element => {
+      element.ins = false
+    });
+    this.setData({
+titlearr,
+text_pand:''
+    })
+  },
+  plan_save:function (e) {
+    // JSON.parse     文本转JSON对象
+    //  wx2.requestSync(
+      // app.globalData.url+"addSheet",
+      // liaopian, null, 'POST').then(res => {
+      //   })
+  },
   shiyan:function (e) {
     // wx.navigateTo({
     //   url: '../user/user',
@@ -68,6 +151,9 @@ Page({
   },
   change:function (e) {
     console.log(e,"change",app.globalData.ljh)
+    this.setData({
+      index2:e.detail.value
+    })
   },
   bindcolumnchange:function (e) {
     console.log(e,"bind")
@@ -102,6 +188,8 @@ Page({
   xuanzeqichushihua:function(e){
     var code = []
     var arr = []
+    var onlyarr = this.data.onlyarr
+    onlyarr[1] = []
     for (let i = 0; i < app.globalData.ljh.length; i++) {
       const ele = app.globalData.ljh[i];
       if (code.indexOf(ele.modelCode)==-1) {
@@ -111,8 +199,17 @@ Page({
     code.forEach(ele => {
       arr.push({dsg:ele})
     });
+    onlyarr[0] = arr
+    // console.log(this.data.onlyarr[0][inx].dsg)
+    app.globalData.ljh.forEach(ele => {
+      if (code[this.data.index2[0]] === ele.modelCode) {
+        onlyarr[1].push({dsg:ele.partId})
+        // arrs.push({dsg:ele.partId})
+      }
+    });
     this.setData({
-      "onlyarr[0]":arr
+      // "onlyarr[0]":arr
+      onlyarr
     })
     console.log(code,arr)
   },

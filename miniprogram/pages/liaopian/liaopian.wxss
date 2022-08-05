@@ -396,6 +396,14 @@ width: 600rpx;
 .cu-list.menu>.cu-item {
   min-height: 80rpx;
 }
+
+.titlet{
+  display: flex;
+  flex-direction: row;
+  justify-content:space-around;
+  align-items: center;
+  height: 80rpx;
+}
 .kuang{
   border-bottom: 2rpx solid #bababa;
   height: 500rpx;
