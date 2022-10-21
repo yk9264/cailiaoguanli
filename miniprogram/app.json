@@ -1,15 +1,16 @@
 {
   "pages": [
-
-    "pages/index1/index1",
-    "pages/index2/index2",
-    "pages/ceshi/ceshi",
+  
+   "pages/index1/index1",
+   "pages/index2/index2",
+   "pages/ceshi/ceshi",   
     "pages/zeng/zeng",
     "pages/wuliu/wuliu",
     "pages/lvli/lvli",
     "pages/user/user",  
     "pages/yang/yang",
     "pages/liaopian/liaopian",
+    "pages/liaopian/beizhu/beizhu",
     "pages/chaxun/chaxun",
     "pages/chaxun/jlchaxun/jlchaxun",
     "pages/chaxun/yhchaxun/yhchaxun",
@@ -17,10 +18,12 @@
     "pages/chaxun/yhchaxun/yhchaxun_denglu",
     "pages/chaxun/lpchaxun/lpchaxun",
     "pages/chaxun/home/home",
+    "pages/cailiao/cailiao",
     "pages/demo/demo",
     "pages/liaopianlvli/liaopianlvli",
     "pages/demo1/demo1",
     "pages/liaopianchuku/liaopianchuku"
+  
   ],
   "window": {
     "backgroundColor": "#db7d12",

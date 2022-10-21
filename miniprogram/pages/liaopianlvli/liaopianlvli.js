@@ -146,6 +146,17 @@ db.collection('mian').doc("notdelete").update({
 
 
   },
+  tiaozhuan:function (e) {
+    // console.log(e)
+    var id = e.currentTarget.dataset.id
+    // return
+      wx.navigateTo({
+      url: '../cailiao/cailiao?id='+id,
+      success:function(res){
+        // res.eventChannel.emit('acceptDataFromOpenerPage',e.detail.item)
+      }
+      })
+  },
 chuancan:function(e){
   this.setData({
     record:e

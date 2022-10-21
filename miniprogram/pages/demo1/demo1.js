@@ -116,9 +116,6 @@ console.log("错误")
       }
       })
     console.log('select result', e.detail)
-
-
-
   },
 
 

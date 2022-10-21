@@ -1,0 +1,3 @@
+<!--pages/liaopian/beizhu/beizhu.wxml-->
+<text>pages/liaopian/beizhu/beizhu.wxml</text>
+<mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>

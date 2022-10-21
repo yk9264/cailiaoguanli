@@ -10,8 +10,11 @@
 <button class="cu-btn bg-orange shadow" bindtap="plan_select">{{plan_bool[0]}}</button>
 <button class="cu-btn bg-orange shadow" bindtap="plan_save">保存计划</button>
 </view>
-<form>
+
+  <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="plan_obtain" refresher-triggered="{{xiala1}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]}}px">
+ <form>
 <view wx:for="{{titlearr}}" wx:key="ljh">
+
   <view class="titlet" style=" padding: 10rpx 0rpx 10rpx 0rpx;border-top: #ddd 1rpx solid;" >
   <view style="width: 300rpx;">{{item.ljh}}</view>
   <view style="width: 100rpx;">{{item.num}}</view>
@@ -22,22 +25,27 @@
   <button class="cu-btn bg-red shadow" data-inx="{{index}}" bindtap="plan_delete" wx:if="{{plan_bool[1]}}" >删除</button>
   </view>
   </view>
-  <view class="titlet" animation = "{{animationdata}}"   wx:if="{{item.ins}}" style="border-top: #ddd 1rpx solid;" >
+  <view class="titlet" wx:if="{{item.ins}}" style="border-top: #ddd 1rpx solid;" >
     <!-- <view class="title">零件号 </view> -->
     <picker bindtap="xuanzeqichushihua" mode="multiSelector" style="width: 300rpx;" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange"> {{onlyarr[1][index2[1]].dsg}}
   </picker>        
           <input style="width: 100rpx;background-color: antiquewhite;" bindinput="plan_input"  model:value="{{text_pand}}"></input>
-          <button class="cu-btn bg-olive shadow" bindtap="plan_remarks" data-id="zl">备注</button>
+          <view style="height: 32px; width: 56px;"></view>
+          <!-- <button class="cu-btn bg-olive shadow" bindtap="plan_remarks" data-id="zl">备注</button> -->
+          <view></view>
           <button class="cu-btn bg-green shadow" bindtap="plan_add" data-id="zl">添加</button>
   </view>
  </view> 
-  <view class="titlet">
-    <view class="title">零件号 </view>
+  <view class="titlet" wx:if="{{titlearr.length==0&&plan_bool[1]}}">
+    <view class="title"></view>
     <picker bindtap="xuanzeqichushihua" mode="multiSelector" style="width: 300rpx;" range="{{onlyarr}}" range-key="{{'dsg'}}" value="{{index2}}" bindchange="change" bindcolumnchange="bindcolumnchange"> {{onlyarr[1][index2[1]].dsg}}
   </picker>        
-          <input style="width: 200rpx;background-color: antiquewhite;" bindinput="plan_input"  model:value="{{text_pand}}"></input>
+          <input style="width: 100rpx;background-color: antiquewhite;" bindinput="plan_input"  model:value="{{text_pand}}"></input>
+          <view style="height: 32px; width: 56px;"></view>
+          <!-- <button class="cu-btn bg-olive shadow" bindtap="plan_remarks" data-id="zl">备注</button> -->
           <button class="cu-btn bg-green shadow" bindtap="plan_add" data-id="zl">添加</button>
   </view>
+  
 <!-- <button>是</button> -->
   </form>
 <!-- </view> -->
@@ -55,7 +63,9 @@
       </view>
     </view>
   </scroll-view> -->
+</scroll-view>
 </view>
+
 <view class="box2" hidden="{{list[1].id!=inx}}">
   <view wx:if="{{ljh.length > 0}}">
     <form action="" catchsubmit="jisuantijiao" data-target="Modal">
@@ -167,6 +177,7 @@
       <view class="title">钢卷号</view>
       <input value="{{sheet.coilId}}" disabled="true" name='coilId'></input>
     </view>
+
     <view class="cu-form-group">
       <view class="title">规格</view>
       <input value="{{sheet.sheetSpecification}}" disabled="true"></input>
@@ -174,6 +185,10 @@
     <view class="cu-form-group">
       <view class="title">材料牌号</view>
       <input value="{{sheet.materialId}}" disabled="true"></input>
+    </view>
+    <view class="cu-form-group">
+      <view class="title">材料性能</view>
+      <input value="{{sheet.defect}}" disabled="true" name='defect'></input>
     </view>
     <view class="cu-form-group">
       <view class="title">料架编号</view>
@@ -215,7 +230,9 @@
   <!-- </scroll-view> -->
 </view>
 <view class="box4" hidden="{{list[3].id!=inx}}">
-  <mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>
-页面开发中，敬请期待。。。
+<mp-searchbar bindselectresult="selectResult" bindclear="clear" search="{{search}}"></mp-searchbar>
 
+
+<!-- 页面开发中，敬请期待。。。 -->
+<!-- <button bindtap="tiaoa">跳转</button> -->
 </view>

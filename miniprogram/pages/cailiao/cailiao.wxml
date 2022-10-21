@@ -1,0 +1,49 @@
+<!--pages/cailiao/cailiao.wxml-->
+<view class="cu-form-group">
+  <view class="title">钢卷号</view>
+  <input value="{{dais.gjh}}" disabled="true"></input>
+</view>
+<!-- <view class="cu-form-group">
+  <view class="title">规格</view>
+  <input value="" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">材料牌号</view>
+  <input value="" disabled="true" disabled="true"></input>
+</view> -->
+<view class="cu-form-group">
+  <view class="title">屈服强度</view>
+  <input type="text" value="{{dais.qfqd}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">抗拉强度</view>
+  <input type="text" value="{{dais.klqd}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">延伸率</view>
+  <input type="text" value="{{dais.ysl}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">R值</view>
+  <input type="text" value="{{dais.r}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">N值</view>
+  <input type="text" value="{{dais.n}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">粗糙度PC值</view>
+  <input type="text" value="{{dais.pc}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">粗糙度Ra值</view>
+  <input type="text" value="{{dais.ra}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">厚度</view>
+  <input type="text" value="{{dais.btz}}" disabled="true"></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">镀锌量</view>
+  <input type="text" value="{{dais.dxl}}" disabled="true"></input>
+</view>

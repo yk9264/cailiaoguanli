@@ -321,7 +321,7 @@ Page({
   },
   tianjia: function (e) {
     var i = getApp();
-    const db = wx.cloud.database()
+    // const db = wx.cloud.database()
     // console.log(db.serverDate())
     var luru = e.detail.value
     

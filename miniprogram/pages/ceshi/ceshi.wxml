@@ -10,10 +10,10 @@
     <button class="cu-btn bg-orange shadow" bindtap="tiaozhuan">手动上传</button>
     <button class="cu-btn bg-orange shadow" bindtap="shua">批量上传</button>
   </view>
-    <scroll-view scroll-y="true" refresher-enabled="{{true}}" data-name="运输中" data-var="faliao" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class=""  style="height:{{h[0]}}px">
+    <scroll-view scroll-y="true" refresher-enabled="{{true}}" data-name="运输中" data-var="faliao" refresher-default-style="black" bindrefresherrefresh="huoquqd" refresher-triggered="{{xiala}}" class=""  style="height:{{h[0]}}rpx">
     <view>
       <mp-slideview ext-class="kuang" buttons="{{faliaoButtone}}" show="{{item.arr}}" bindbuttontap="faliaoshanchu" bindshow="show" wx:key="_id" data-data="{{index}}" data-var="faliao" wx:for="{{faliao}}">
-        <view class="ljbox" bindtap="sdd" data-id="{{index}}" data-var="faliao">
+        <view class="ljbox" style=" background-color:#fff;" bindtap="sdd" data-id="{{index}}" data-var="faliao">
           <view class="cotone">
             <text class="text-name">零件号:{{item.name}}\n 钢卷号:{{item.gjh}} \n重量:{{item.zl}} \n运输时间:{{item.record[0].time}} </text>
           </view>
@@ -61,9 +61,10 @@
     <view class="xiala" wx:if="{{faliao.length==0}}">暂无卷料，请下拉刷新！</view>
   </scroll-view> -->
 </view>
-<view class="box1" hidden="{{list[1].id!=inx}}">
-  <view class="djbox">
+<view class="box1" id="abd" hidden="{{list[1].id!=inx}}">
+  <view class="box11">
     <button class="cu-btn bg-orange shadow" type="" bindtap="saoma">扫码入库</button>
+    <!-- <button class="cu-btn bg-orange shadow" type="" bindtap="shiyan">实验</button> -->
     <button class="cu-btn bg-orange shadow" type="" bindtap="tanchuang">手写入库</button>
   </view>
   <!-- <view class="ljbox"> -->
@@ -93,24 +94,28 @@
       <view class="lan"></view>
       退料余卷
     </view>
-    <view class="wzbox" bindtap="xshi">
-      <view class="wzin" style="opacity: {{value.tmd}};background-color: {{value.ys}};" wx:for="{{wz}}" wx:key="wz" wx:for-item='value'>
+    <view class="wzbox" bindlongpress="xshi">
+      <view class="wzin" bindtap="xuanzejuanliao" style="opacity: {{value.tmd}};background-color: {{value.ys}};" data-wz="{{value}}" wx:for="{{wz}}" wx:key="wz" wx:for-item='value'>
         {{value.wz}}
       </view>
       <!-- 这里没法用flex布局 -->
     </view>
   </view>
   <view  animation = "{{animationdate}}">
-  <view class="biaotou">
+  <view class="biaotou" id="biaotou1">
     <view class="quanxuan" >
       <checkbox disabled="{{ljhx==0}}" value="" checked="{{wzw[2]}}" bindtap="quanxuan"></checkbox>
       <text>全选</text>
     </view>
     <view wx:if="{{yxjl[0]}}">已选卷料可生产{{yxjl[1]}}件</view>
     <!-- <button size="mini" bindtap="queding" class="quanxua">确认</button> -->
+    <view>   
+    <button size="mini" bindtap="yidong" style="margin-right: 8rpx;" wx:if="{{states}}" class="cu-btn bg-olive sm">移动</button>
     <button size="mini" bindtap="queding" class="cu-btn bg-green sm">确认</button>
+    </view>
+
   </view>
-  <scroll-view scroll-y="true" refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="dandushux" refresher-triggered="{{xiala}}" style="height:{{h[1]}}px">
+  <scroll-view scroll-y="true" refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="dandushux" refresher-triggered="{{xiala}}" style="height:{{h[1]}}rpx">
     <!-- <view wx:for="{{liaopian}}" wx:key="{{index}}">
       <movable-area class="movable-area">
         <movable-view class="movable-view" direction="horizontal">
@@ -299,6 +304,17 @@
         <view class="title">镀锌量</view>
         <input type="text" value="{{property.dxl}}" placeholder="{{daiscone[inxt].qualified.dxl}}" name='dxl'></input>
       </view>
+      <radio-group class="block" name='defect'>
+      <view class="cu-form-group">
+        <view class="title">材料预警</view>
+        <!-- <input type="text" value="{{property.yj}}" placeholder="{{daiscone[inxt].qualified.yj}}" name='yj'></input> -->
+  			<view>
+				<radio class="orange radio" value="性能正常" checked="{{property.defect==1?true:false}}" ></radio> 性能正常 
+        <radio class="orange radio" value="易伤碎" checked="{{property.defect==3?true:false}}" ></radio> 易伤碎 
+        <radio class="orange radio" value="易起皱" checked="{{property.defect==2?true:false}}" ></radio> 易起皱 
+			</view>
+      </view>
+      </radio-group>
       </view>
     </view>
     </scroll-view>

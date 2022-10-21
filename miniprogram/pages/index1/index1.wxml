@@ -11,16 +11,40 @@
 <!-- <view class="toux">
   <open-data type="userAvatarUrl" ></open-data>
 </view> -->
-<view class="top_contain">
-<view class="search_box">
-			<image src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/oVjhO5OFx61UoC74YkDC_YR15MrM/number.png"></image>
-			<input bindinput="keyInput" bindconfirm="search" placeholder="输入工号登录"></input>
+<!-- <view class="top_contain">
+  <view class="search_box">
+    <image src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/oVjhO5OFx61UoC74YkDC_YR15MrM/number.png"></image>
+    <input bindinput="keyInput" bindconfirm="search" placeholder="输入工号登录"></input>
+  </view>
+  <view class="search" bindtap="search">登录</view>
+
+  
+</view> -->
+<view class="padding bg-white">
+  <view class="cu-progress radius striped active">
+    <!-- <view class="bg-red" style="width:{{loading?'30%':''}};">30%</view> -->
+
+    <!-- <view class="bg-olive" style="width:{{loading?'40%':''}};">45%</view> -->
+    <view class="bg-orange" style="width:{{ing}}%;">{{ing}}%</view>
+    <!-- <view class="bg-cyan" style="width:{{loading?'25%':''}};">25%</view> -->
+  </view>
 </view>
-<view class="search" bindtap="search">登录</view>
+<view style="height: 128rpx;width:auto;display: flex;flex-direction: column;">
+  <view style="display: flex; justify-content: center;">
+  <text style="color: orange">{{ingtxt}}</text>  
+  </view>
+  <view style="display: flex; justify-content: center;margin-top: 10rpx;">
+  <button wx:if="{{chaoshi}}" class="cu-btn bg-orange round shadow"bindtap="djdneglu"  >点击再次登陆</button>
 </view>
+
+
+</view>
+<view bindtap="zhuce" style="position: relative; left: 568rpx; top: 0rpx; width: 128rpx; height: 62rpx; display: block; box-sizing: border-box"><text style="position: relative; left: 12rpx; top: 12rpx; color: blue; text-decoration: underline">注册账号</text></view>
 <view class="shen_title">
             <image class="about" src="cloud://cloud1-1goryodoc213f021.636c-cloud1-1goryodoc213f021-1305259550/oVjhO5OFx61UoC74YkDC_YR15MrM/about.png" />注意事项
       </view>
-      <view class="des">1.输入工号登录，仅需一次，以后打开会自动登录。</view>
+      <view class="des">1.注册账号后会自动登入。</view>
 			<view class="des">2.该小程序仅支持一个账号一台设备登录。</view>
       <view class="des">3.对各职能人员、行车工、钳工开放登录权限。</view>
+<!-- <text style="position: relative; left: 329rpx; top: -382rpx; color: orange">{{ingtxt}}</text> -->
+

@@ -22,7 +22,8 @@ const requestSync = (_url, _data, _callcomplete,_method)=>{
         }
         else{
           console.log("wx.request() is success : 200 lost.");
-          reject(res); //响应失败就执行reject()
+
+          reject(res.statusCode); //响应失败就执行reject()
           // wx.hideLoading()
           // wx.showToast({
           //   title: '请求失败',

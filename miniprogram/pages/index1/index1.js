@@ -29,7 +29,10 @@ Page({
     b: '',
     yh_bid: '',
     yh_bgh: '',
-    yh_nm: '初始值'
+    yh_nm: '初始值',
+    ing:0,
+    ingtxt:'登陆中..',
+    chaoshi:false
   },
 
   keyInput: function (e) {
@@ -171,54 +174,151 @@ Page({
 
 
   baocunbendi: function (a) {
-    app.globalData.yh_gh = a.gonghao
+    app.globalData.yh_gh = a.workNumber
     app.globalData.yh_name = a.name
     app.globalData.yh_qx = a.quanxian
     app.globalData.yh_bc = a.banci
+    app.globalData.yh_id = a.openId
   },
   /**
    * 生命周期函数--监听页面加载
    */
-  onLoad: function (options) {
-    wx.cloud.callFunction({
-      name: 'ceshi',
-      data: {}
-    }).then(res => {
-      console.log(res.result.openid)
-      wx.cloud.callFunction({
-        name: 'dengl',
-        // data:{ de:this.data.yh_bid}
-        data: { de: res.result.openid }
-      }).then(res => {
-        // console.log(res)
-        // console.log(res.result.data.length)
-        if (res.result.data.length != 0) {
-          this.baocunbendi(res.result.data[0])
-          // this.lnitialize(res.result.data[0].name)
-          this.lnitialize()
+  
+  chaoshi:function (params) {
+ 
+  },
+  djdneglu:function (params) {
+    var that = this
+    this.setData({
+      chaoshi:false
+    })
+    this.jiazai()
+    this.time = setTimeout(() => {
+      that.setData({
+        ingtxt:'--登陆超时--',
+        ing:0,
+        chaoshi:true
+      })
+    }, 10000);
+    // wx.cloud.callFunction({
+    //   name: 'ceshi',
+    //   data: {}
+    // }).then(res => {
+    //   console.log(res.result.openid)
+    //   wx.cloud.callFunction({
+    //     name: 'dengl',
+    //     data: { de: res.result.openid }
+    //   }).then(res => {
+    //     if (res.result.data.length != 0) {
+    //       this.baocunbendi(res.result.data[0])
+    //       this.lnitialize()
+    //       wx.switchTab({
+    //         url: '/pages/ceshi/ceshi',
+    //       })
+    //       wx.showToast({
+    //         title: '登录成功',
+    //       })
+    //       console.log(app.globalData)
+    //     } else {
+    //     }
+    //   })
+    //   app.globalData.yh_id = res.result.openid
+    //   this.setData({
+    //     yh_bid: app.globalData.yh_id
+    //   })
+    // });
+    // var res = await 
+    wx.login({
+ success(res){
+  if(res.code){
+    let data = {code:res.code}
+
+          wx2.requestSync(
+      app.globalData.url+"getUser",
+      data, null, 'GET').then(res=>{
+     
+        // if(res.data === "没有注册"){
+console.log(res.data)
+if (Object.prototype.toString.call(res.data) === "[object Array]") {
+         that.baocunbendi(res.data[0])  
+         that.lnitialize()
           wx.switchTab({
             url: '/pages/ceshi/ceshi',
-
-            //   url:this.data.a[f]
           })
-          wx.showToast({
+           wx.showToast({
             title: '登录成功',
           })
-          console.log(app.globalData)
-        } else {
+          that.setData({
+            ingtxt:'登陆成功！',
+            ing:100
+          })
+          clearTimeout(that.time)
+}else if((Object.prototype.toString.call(res.data) === "[object String]")){
+            wx.showToast({
+            title: res.data,
+            icon:'error'
+          })
+   setTimeout(() => {
+          that.setData({
+            ingtxt:'--请先注册--',
+            ing:0,
+            chaoshi:true
+          })     
+   }, 1000);
+   clearTimeout(that.time)
+}
+          console.log(res,"这是没注册的情况")
+        // }else{
+        // console.log(res,这是注册了的情况)
+        // baocunbendi(res.data[0])          
+        // }
 
-        }
+      }).catch(erro=>{
+        // if (erro==404) {
+          if (app.globalData.url === app.globalData.backurl ) {
+            return
+          }else{
+          app.globalData.url = app.globalData.backurl 
+          that.djdneglu() 
+          }
+        // }
+      })   
+
+ 
+ 
+
+  }
+ }
+  
+ })
+  },
+  onLoad: function (options) {
+ this.djdneglu()
+  },
+  jiazai:function (params) {
+    var that = this
+    var i = 2;
+    var timer = setInterval(function () {
+    // console.log(i++);
+    i++
+    if (Math.pow(i,2)>99) {
+      that.setData({
+        ing:91.2
+      })      
+       clearInterval(timer);
+    }else{
+      that.setData({
+        ingtxt:Math.pow(i,2)%2==1?'登陆中..':'登陆中...',
+        ing:Math.pow(i,2)
       })
-      app.globalData.yh_id = res.result.openid
-      this.setData({
-        yh_bid: app.globalData.yh_id
-      })
-      // console.log(this.data.yh_bid)
-    });
-    // this.setData({
-    //   i.globalData.yh_id = this.data.yh_bid:,
-    //   yh_bid:i.globalData.yh_id
-    // })
+    }
+},100)
+  },
+  zhuce : function (params) {
+    
+    wx.redirectTo({
+      url:'/pages/index2/index2',
+    })  
   },
   lnitialize: function () {
     // app.lnitialize()    

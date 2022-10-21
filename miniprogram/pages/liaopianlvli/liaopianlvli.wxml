@@ -32,7 +32,7 @@
         <view class="cu-tag bg-cyan">{{item.capm}}</view>
         <view class="cu-tag line-cyan">{{item.csfm}}</view>
       </view>
-      <view class="margin-top"><text >钢卷号:{{item.coilId}},{{item.state}}:{{item.quantity}}件</text></view>
+      <view class="margin-top"  bindtap="tiaozhuan" data-id="{{item.coilId}}" ><text >钢卷号:<text style="text-decoration:underline;">{{item.coilId}}</text>，{{item.defect}}，{{item.state}}：{{item.quantity}}件</text></view>
     </view>
   </view>
 <!-- ------------------------------------------------------------------------------------- -->

@@ -11,20 +11,51 @@
 	</view>
 <view class="cu-form-group">
   <view class="title" style="position: relative; left: 0rpx; top: -1rpx">工号:</view>
-  <input class='' value="{{mian.gonghao}}" disabled="{{disa}}" name='gonghao' placeholder="输入工号" />
+  <input class='' value="{{mian.workNumber}}" disabled="{{disa}}" name='workNumber' placeholder="输入工号" />
 </view>
+
+
+
+<view class="cu-form-group margin-top">
+  <view class="title">工段：</view>
+  <picker bindchange="bindPickerChange" data-id="gongduan" value="{{index}}" range="{{months}}">
+    <view class="picker">
+				{{index?months[index]:mian.gongduan}}
+<input hidden="{{true}}" value="{{index?months[index]:mian.gongduan}}" disabled="{{disa}}" name='gongduan'/>
+			</view>
+  </picker>
+</view>
+
 <view class="cu-form-group">
+  <view class="title">班次：</view>
+  <picker bindchange="bindPickerChange" data-id="banci" value="{{indes}}" range="{{montha}}">
+    <view class="picker">
+				{{indes?montha[indes]:mian.banci}}
+        <input hidden="{{true}}" value="{{indes?montha[indes]:mian.banci}}" disabled="{{disa}}" name='banci'/>
+			</view>
+  </picker>
+</view>
+
+
+
+
+<!-- <view class="cu-form-group">
   <view class="title">工段:</view>
   <input class='' value="{{mian.gongduan}}" type="text" disabled="{{disa}}" name='gongduan' placeholder="输入所在工段" />
 </view>
 <view class="cu-form-group">
   <view class="title">班次:</view>
   <input class='' value="{{mian.banci}}" focus = "{{false}}" type="text" disabled="{{disa}}" name='banci'placeholder="输入A班或者B班"/>
-  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="gjh">扫码</button> -->
-</view>
+  <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="gjh">扫码</button> 
+</view> -->
 <view class="cu-form-group">
   <view class="title">权限:</view>
   <input class='' value="{{mian.quanxian}}" type="number" disabled="{{disa}}" name='quanxian'  placeholder="输入权限等级"/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+</view>
+<view class="cu-form-group">
+  <view class="title">OpenId:</view>
+  <input class='' value="{{mian.openId}}" type="number" disabled="{{true}}" name='openId'  placeholder=""/>
   <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
 </view>
 <view class="box2" wx:if="{{!disa}}">

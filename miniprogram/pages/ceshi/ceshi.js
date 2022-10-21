@@ -59,7 +59,9 @@ Page({
     szinx: 0,
     tuiliao: false,
     wzw: [false, "隐藏", false],
-    show: [false, false, false, false, false]
+    show: [false, false, false, false, false],
+    states:false,
+    yidong:false
   },
   show: function (e) {
     var arr = e.target.dataset.data
@@ -124,17 +126,44 @@ console.log(variable)
     var daiscone = that.data.daiscone
     var openjuanliao = that.data.openjuanliao
     var liaopianone = that.data.liaopianone
-    const db = wx.cloud.database()
-    const _ = db.command
+    // const db = wx.cloud.database()
+    // const _ = db.command
     if(e.detail.index){
     xuanzeshengchan(e.currentTarget.dataset.data)
     }else{
+      
     chehui()
     }
    async function chehui(params) {
+
+      // console.log("撤回哦")
+      // daiscone[f].record
+      var zt
+      var kk
+      var gjh
+      // console.log(daiscone[f].record[1].address)
+      for (let i = daiscone[f].record.length; i > 0 ; i--) {
+        const ele = daiscone[f].record[i-1].address;
+        if (ele.indexOf("卷料放在")>0&&daiscone[f].record[i-1].zt==="余卷") {
+          kk = ele.match(/[a-g]\d{1,2}/gi)
+          zt = "余卷"
+          console.log(kk[0])
+          break
+        }else if(ele.indexOf("卷料放在")>0&&daiscone[f].record[i-1].zt==="未使用"){
+          kk = ele.match(/[a-g]\d{1,2}/gi)
+          zt = "未使用"
+          console.log(kk[0])
+          break
+        }
+        // console.log(ele)
+      }
+      // console.log(kk,zt)
+     console.log(that.data.kwz.indexOf(kk[0]),zt,kk) 
+    //  console.log(that.data.kwz.indexOf("A2")) 
+    if (that.data.kwz.indexOf(kk[0])>=0) {
       let ree = await wx.showModal({
         // title: '提示',
-        content: '是否撤回？',
+        content: '是否撤回至库位'+kk[0]+'？',
         cancelText: '否',
         confirmText: '是',
         // editable:true,
@@ -147,12 +176,58 @@ console.log(variable)
         console.log('用户点击取消')
         return
       }
-      console.log("撤回哦")
+    }else{
+      wx.showToast({
+        title: '原库位被占无法撤回！',
+        icon:'none'
+      })
+      return
+    }
+    wx2.requestSync( //NO.4
+      app.globalData.url+"updateMian",
+      {
+        _id: daiscone[f]._id,
+        kuwei: kk[0],
+        gjh: daiscone[f].gjh,
+        // record: [{ zt: '生产中', time: '', address: '正在生产中，操作人：' + app.globalData.yh_name }],
+        state: zt
+      }, null, 'POST').then(rea => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+        console.log("成功",rea)
+    if (rea.data) {
+
+        wx.showToast({
+          title: '撤回成功！',
+          icon:'success'
+        })
+      
+    } else {
+      return
+    }
+        daiscone[f].arr = undefined
+        daiscone[f].kuwei = kk[0],
+        daiscone[f].state = zt
+        console.log(that.data.openjuanliao)
+        that.shanchu(daiscone,"_id",daiscone[f]._id)
+        that.setData({
+          // liaopianone,
+          daiscone
+        })
+      }).catch(function (res) { //任务失败执行的操作，对应Promise中的 reject(res)函数
+        console.log("error:" + res);
+        wx.showToast({
+          title: '系统出错。',
+          icon:'error'
+        })
+      })
+  return
       db.collection('mian').where({
         gjh:daiscone[f].gjh
       }).count().then(res=>{
 console.log(res)
         if (res.total) {
+
+
+        
       db.collection('mian').where({
         gjh:daiscone[f].gjh
       }).get().then(res=>{
@@ -296,7 +371,7 @@ await wx2.requestSync( //NO.4
 
     daiscone[f].arr = undefined
     // daiscone[f]._id = undefined
-    daiscone[f].record.push({ zt: '生产中', time: that.timefun(false), address: '正在生产中，操作人：' + app.globalData.yh_name })
+    daiscone[f].record.push({ zt: '生产中', time:Date(), address: '正在生产中，操作人：' + app.globalData.yh_name })
     daiscone[f].state = '生产中'
     console.log(that.data.openjuanliao)
     // openjuanliao.push(daiscone[f])
@@ -326,8 +401,8 @@ await wx2.requestSync( //NO.4
   stop: async function (e) {
     // var app. = getApp()
     var that = this
-    const db = wx.cloud.database()
-    const _ = db.command
+    // const db = wx.cloud.database()
+    // const _ = db.command
     let inx = e.detail.index
     let f = e.target.dataset.data
     let openjuanliao = this.data.openjuanliao
@@ -510,11 +585,24 @@ async function fuabc (a,b) {
     liaopianone = liaopianone.concat(dada.res)
     var ljh = this.xuanzelist(liaopianone)
     this.kuweichushihua(liaopianone)
-
+    var view = await this.scrollview('.coont')
+    console.log(view)
+    var view1 = await this.scrollview('#biaotou1')
+    var view2 = await this.scrollview('.weizhidahezi')
+    // console.log(view2,"位置大盒子")   
+    console.log(view1,'全选确认')
+    if (!this.data.box) {
+      this.setData({
+        box:view1.top - view.top - view.height,
+        box1:view1.top + view1.height
+      })
+    }
+    var box = (view1.top - view.top - view.height) * this.data.wid
     this.setData({
       liaopianone,
       liaopian:liaopianone,
       ljh,
+      "h[1]":(this.data.gd - view1.top -view1.height) * this.data.wid    
       // wz
     })
     app.globalData.juanliao = liaopianone
@@ -547,6 +635,7 @@ async function fuabc (a,b) {
 
 
   },
+
   sdd: function (e) {
     var that = this
     var variable = e.currentTarget.dataset.var
@@ -674,52 +763,45 @@ async function fuabc (a,b) {
     var choose = [];
     var yx = 0
     // var wz = this.data.wz;
-    values.forEach(ele => {
+    // values.forEach(ele => {
 
-    });
-
-
+    // });
 
 
 
+
+console.log(values.length)
     for (let i = 0; i < liaopian.length; i++) {
+      // if (values.length) {
+        
+      // }
       for (let j = 0; j < values.length; j++) {
         if (i == values[j]) {
-          liaopian[i].checked = true
-          this.setData({
-            [liaopian[i].checked]: true
-          })
+          // liaopian[i].checked = true
+          console.log(i,values[j],"对比")
+          // this.setData({
+          //   [liaopian[i].checked]: true
+          // })
           choose = choose.concat(liaopian[i])
           // break
         } else {
-          liaopian[i].checked = false
-          this.setData({
-            [liaopian[i].checked]: false
-          })
+          // liaopian[i].checked = false
+          // this.setData({
+          //   [liaopian[i].checked]: false
+          // })
 
         }
 
       }
 
     }
-
-    // wz.forEach(element => {
-    //   element.tmd = element.tmd == 1 || element.tmd == 0.3 ? 0.3 : 0
-    // });
-    // for (let j = 0; j < choose.length; j++) {
-    //   const element = choose[j];
-    //   for (let i = 0; i < this.data.wz.length; i++) {
-    //     if (choose[j].kuwei == this.data.wz[i].wz) {
-    //       wz[i].tmd = 1
-    //     }
-    //   }
-    // }
-
+console.log(liaopian)
     var xy = this.sum(choose)
     // console.log(xy)
 
 
     this.setData({
+      // liaopian,
       daisc: choose,
       "yxjl[0]": xy.yx,
       "yxjl[1]": xy.yy,
@@ -727,6 +809,34 @@ async function fuabc (a,b) {
     })
     // console.log(choose, liaopian, this.data.daisc,values)
     this.weizhi()
+  },
+  yidong:function(){
+    
+    var wz = this.data.wz
+    if (this.data.yidong) {
+      this.kuweichushihua()
+      this.setData({
+        yidong:false,
+        states:false
+      })
+      return
+    }
+    wz.forEach(element => {
+      if (element.tmd !== 0&&element.ys === "#64dc64") {
+        element.tmd = 1
+      }else if(element.tmd !== 0&&element.tmd===0.3){
+        element.tmd = 0.2
+      }
+    });
+    wx.showToast({
+      title: '请选择需要移动的目标库位！',
+      icon:'none',
+      duration:1000
+    })
+    this.setData({
+      wz,
+      yidong:true
+    })
   },
   jiaodian:function (e) {
     console.log(e)
@@ -907,6 +1017,38 @@ async function fuabc (a,b) {
   gaodu: function (e) {
     // console.log(e)
   },
+  shiyan: async function (a) {
+//    var liaopian = this.data.liaopian
+//    liaopian[2].checked = true
+// this.setData({
+//  liaopian
+// })
+    // this.kuweichushihua([this.data.liaopianone[3]])
+    // Component({
+      // queryMultipleNodes (){
+
+      // }
+    // })
+    // var txt = this.scrollview()
+// console.log(txt) 
+// var txtx = await this.scrollview('.biaotou')
+// console.log(txtx)
+  },
+  scrollview: async function (h) {
+    var x = await new Promise((resolve,reject) => {
+      const query = wx.createSelectorQuery().in(this)
+    query.select(h).boundingClientRect(
+        function(res){
+        // res.top // 这个组件内 #the-id 节点的上边界坐标
+        // console.log(res)
+        resolve(res)
+      }
+      ).exec()
+      })
+      var tt = x
+      console.log(x)
+      return tt
+  },
   kuweichushihua: function (a) {
     if (a === undefined){
     var liaopian = this.data.liaopianone
@@ -919,10 +1061,11 @@ async function fuabc (a,b) {
     // console.log(this.data.initializewz)
     // var liaopian = this.data.liaopian
     for (let i = 0; i < liaopian.length; i++) {
+      liaopian[i].checked = false
       for (let j = 0; j < wz.length; j++) {
 // console.log(liaopian[i].kuwei === wz[j].wz)
         if (liaopian[i].kuwei === wz[j].wz) {
-          console.log(liaopian[i])
+          // console.log(liaopian[i])
           if (liaopian[i].state === '待处理') {
             wz[j].ys = '#ff8c00'
             console.log("待处理")
@@ -930,7 +1073,7 @@ async function fuabc (a,b) {
             wz[j].ys = '#1e90ff'
             console.log("余卷",wz[j])
           } else {
-            console.log(liaopian[i])
+            // console.log(liaopian[i])
             wz[j].ys = '#006400'
           }
 
@@ -946,7 +1089,7 @@ async function fuabc (a,b) {
       }
     });
     this.setData({
-      wz, kwz
+      wz, kwz,liaopian
     })
 
     console.log("显示位置",liaopian,wz,this.data.initializewz, this.data.tuiliao)
@@ -1351,6 +1494,8 @@ datad.xiala = false
     // wx.hideShareMenu({
     //   menus: ['shareAppMessage', 'shareTimeline']
     // })
+    let gd = wx.getSystemInfoSync().windowHeight;
+    console.log(gd,"1498")
     wx.hideShareMenu()
           // console.log("没有用户",app.globalData.yh_qx)
       //          wx.showToast({
@@ -1434,6 +1579,9 @@ datad.xiala = false
     }
     dada = await app.chaojifenlei("getMian","=","未使用") 
     var liaopianone = dada.res 
+    for (let i = 0; i < liaopianone.length; i++) {
+      liaopianone[i].checked = false
+    }
     dada = await app.chaojifenlei("getMian","=","余卷") 
     liaopianone = liaopianone.concat(dada.res)
     dada = await app.chaojifenlei("getMian","=","待处理") 
@@ -1691,13 +1839,14 @@ console.log(this.data.animationdata)
       console.log('用户点击否')
       return
     }
-    const db = wx.cloud.database()
-    const _ = db.command
+    // const db = wx.cloud.database()
+    // const _ = db.command
     var liaopian = this.data.liaopian  //列表显示的卷料数量
     var daisc = this.data.daisc   // 选择的卷料列表
     var daiscone = this.data.daiscone    //所有的开包卷料列表
     var wz = this.data.wz
     var liaopianone = this.data.liaopianone
+    console.log(this.data.daisc)
     if (daisc.length === 0) {
       return
     }
@@ -1716,6 +1865,7 @@ console.log(this.data.animationdata)
     var id = []
     var id1 = []
     // var ar = getApp()
+    console.log(this.data.daisc)
     daisc.forEach(ele => {
       if (ele.state === "余料") {
         id1.push({ _id: ele._id,gjh:ele.gjh,kuwei:ele.kuwei,state:ele.state })
@@ -1758,16 +1908,16 @@ for (let i = 0; i < id.length; i++) {
             state: '拆包中'
           },
            null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
-            db.collection('mian').add({
-              data:{
-                gjh:ele.gjh,
-                kuwei:ele.kuwei,
-                state:ele.state
-              }
-            }).then(res=>{
-console.log(res)
+//             db.collection('mian').add({
+//               data:{
+//                 gjh:ele.gjh,
+//                 kuwei:ele.kuwei,
+//                 state:ele.state
+//               }
+//             }).then(res=>{
+// console.log(res)
 
-            })
+//             })
              inxa--
             console.log(inxa)            
 
@@ -1808,16 +1958,16 @@ console.log(res)
         state: '拆包中'
       },
        null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
-        db.collection('mian').add({
-          data:{
-            gjh:ele.gjh,
-            kuwei:ele.kuwei,
-            state:ele.state
-          }
-        }).then(res=>{
-console.log(res)
+//         db.collection('mian').add({
+//           data:{
+//             gjh:ele.gjh,
+//             kuwei:ele.kuwei,
+//             state:ele.state
+//           }
+//         }).then(res=>{
+// console.log(res)
 
-        })
+//         })
          inxa--
         console.log(inxa)  
       }).catch(function (res) { //任务失败执行的操作，对应Promise中的 reject(res)函数
@@ -1888,7 +2038,8 @@ this.setData({
       wz,
       liaopianone,
       'wzw[2]': false,
-      'yxjl[0]':false
+      'yxjl[0]':false,
+      states:false
     })
 
     this.kuweichushihua(liaopianone)
@@ -1912,7 +2063,7 @@ this.setData({
     }
     return d
   },
-  ycang: function (e) {
+  ycang: async function (e) {
     this.animation = wx.createAnimation({
       delay: 5,
       // timingFunction:'ease'
@@ -1928,9 +2079,19 @@ this.setData({
       // timingFunction:'ease'
       timingFunction:'ease'
     })
+    var view = await this.scrollview('.coont')
+    console.log(view)
+    var view1 = await this.scrollview('#biaotou1')
+    var view2 = await this.scrollview('.weizhidahezi')
+    console.log(view2,"位置大盒子")   
+    var box = (view1.top - view.top - view.height) * this.data.wid
+    console.log(box,"大盒子高度")
+    console.log(view1.top - view.top - view.height)
     if (this.data.wzw[0] == false) {
       this.animation.translateY("-200rpx").scale(1,0).step()
-       this.animatione.translateY("-"+ (360 *this.data.wid)+ "px").step() 
+
+      //  this.animatione.translateY("-"+ (360 *this.data.wid)+ "rpx").step() 
+      this.animatione.translateY("-"+ box+ "rpx").step() 
        this.animationf.opacity(1).step()   
       this.setData({
         animationdata:this.animation.export(),
@@ -1938,9 +2099,13 @@ this.setData({
         animationdatf:this.animationf.export(),      
         "wzw[0]": true,
         "wzw[1]": "显示",
-        "h[1]": this.data.h[1] + 368 * this.data.wid
-      })
+        "h[1]":(this.data.gd - this.data.box1 + this.data.box) * this.data.wid
 
+        // "h[1]": this.data.h[1] + 368 * this.data.wid
+        // "h[1]":(this.data.gd - view1.top -view1.height *2+box) * this.data.wid
+      })
+    // this.scrollHeight(view1.top - view.top - view.height)
+    console.log("隐藏")
     } else {
       this.animation.translateY("0rpx").scale(1,1).step()
         this.animatione.translateY("0rpx").step()  
@@ -1948,16 +2113,16 @@ this.setData({
       this.setData({
         animationdata:this.animation.export(),
         animationdate:this.animatione.export(), 
-        animationdatf:this.animationf.export(),       
+        animationdatf:this.animationf.export(),
         "wzw[0]": false,
         "wzw[1]": "隐藏",
-
-        "h[1]": this.data.h[1] - 368 * this.data.wid
+        "h[1]":(this.data.gd - this.data.box1) * this.data.wid
+        // "h[1]": this.data.h[1] - 368 * this.data.wid
+        // "h[1]":(this.data.gd - view1.top -view1.height *2-box) * this.data.wid
       })
- 
-      this.setData({
+      console.log("显示")
+      // this.scrollHeight(-this.data.box)
 
-      })
     }
     // console.log(e)
     // this.xshi()
@@ -2037,6 +2202,137 @@ this.setData({
     // console.log(e)
 
   },
+  xuanzejuanliao: async function (e) {
+    // this.data.states
+    // if (this.data.states) {
+ 
+    //   return
+    // }else{
+    // this.setData({
+    //   states:this.data.states?false:true
+    // })      
+    // }
+    if(!app.quanxianyanzhen(64,1)){
+      console.log("无权限")
+    return   
+    }else{
+      console.log("有权限")
+    }
+    var that = this
+    console.log(e.target.dataset.wz)
+    var inx = e.target.dataset.wz
+    var wz = this.data.wz
+    //   if (states&&inx.tmd === 1&&inx.ys === '#006400') {
+      
+    // }  
+    if((inx.ys === '#64dc64'&&!this.data.yidong)||(this.data.states&&inx.tmd === 1&&inx.ys !== '#64dc64')){
+      this.kuweichushihua()
+      this.setData({
+       states:false,
+       liaopian:this.data.liaopianone,
+       ljhx:0,
+       yidong:false,
+       daisc:[]
+     })    
+      return
+    }else if(inx.ys!=='#64dc64'&&this.data.yidong){
+
+      return
+      // this.setData({
+      //   states:true
+      // })   
+    }else if(inx.ys==='#64dc64'&&this.data.yidong){
+    let ree = await wx.showModal({
+      // title: '提示',
+      content: '是否移动至库位'+inx.wz+'？',
+      cancelText: '否',
+      confirmText: '是',
+      // editable:true,
+      // placeholderText:'请输入'
+    })
+    console.log(ree)
+    if (ree.confirm) {
+      console.log('用户点击确定')
+      await wx2.requestSync( //NO.4
+        app.globalData.url+"updateMian",
+    {
+      _id:this.data.daisc[0]._id ,
+      kuwei: inx.wz,
+      gjh: this.data.daisc[0].gjh,
+      record: [{ zt: this.data.daisc[0].state, time:'', address: '对卷料进行移动操作，移动后卷料放在'+ inx.wz +'库位，操作人：' + app.globalData.yh_name }],
+      state: this.data.daisc[0].state
+    },
+     null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+         console.log("操作状态",res)
+         var liaopianone = that.data.liaopianone
+         for (let i = 0; i < liaopianone.length; i++) {
+           const liao = liaopianone[i];
+           if (liao.kuwei === that.data.daisc[0].kuwei) {
+             liao.kuwei = inx.wz
+         that.setData({
+          yidong:false,
+          states:false,
+          liaopianone
+        })      
+        that.kuweichushihua()
+             break               
+           }
+         }
+
+         that.dandushuaxi()
+
+    }).catch(function (res) { //任务失败执行的操作，对应Promise中的 reject(res)函数
+      console.log("error:" + res.errMsg);
+      wx.showToast({
+        title: '系统出错。'
+      })
+    });
+
+
+
+
+
+      return
+    } else if (ree.cancel) {
+      console.log('用户点击取消')
+      this.kuweichushihua()
+      this.setData({
+       states:false,
+       liaopian:this.data.liaopianone,
+       ljhx:0,
+       yidong:false
+     })    
+      return
+    }
+    }
+
+    wz.forEach(element => {
+      if (element.tmd !== 0&&element.wz !== inx.wz) {
+        element.tmd = 0.3
+      }else if(element.tmd !== 0&&element.wz === inx.wz){
+        element.tmd = 1
+      }
+    });
+    for (let i = 0; i < this.data.liaopianone.length; i++) {
+      const liao = this.data.liaopianone[i];
+      // liao.checked=liao.checked?false:true
+      if(liao.kuwei === inx.wz){
+        liao.checked=true
+        var liaopian = []
+        liaopian.push(liao)
+        var daisc = liaopian.concat()  
+        break
+      }
+    }
+    
+    this.setData({
+      wz,
+      liaopian,
+      states:true,
+      ljhx:0,
+      daisc
+    })
+  },
   arrd: function (a, b, c, d, e) {
     for (let i = 0; i < a.length; i++) {
       const element = a[i];
@@ -2092,13 +2388,14 @@ if(!exis){
     var that = this
     var qualified = e.detail.value
     qualified.good = true
-    const db = wx.cloud.database()
-    const _ = db.command
+    // const db = wx.cloud.database()
+    // const _ = db.command
     var daiscone = this.data.daiscone
     var inxt = this.data.inxt
-
+    console.log(qualified)
+// return
     for (const key in qualified) {
-      console.log(Object.hasOwnProperty.call(qualified, key), qualified, key)  //返回一个布尔值，指示对象自身属性中是否具有指定的属性（也就是，是否有指定的键）
+      // console.log(Object.hasOwnProperty.call(qualified, key), qualified, key)  //返回一个布尔值，指示对象自身属性中是否具有指定的属性（也就是，是否有指定的键）
       if (Object.hasOwnProperty.call(qualified, key)) {
         const element = qualified[key];
         if (element === '') {
@@ -2117,12 +2414,13 @@ if(!exis){
     wx.showLoading({
       title: '登记中..',
     })
+    console.log(qualified)
     await wx2.requestSync( //NO.4
       app.globalData.url+"updateMian",
       {
         _id: daiscone[inxt]._id,
         gjh: daiscone[inxt].gjh,
-        record: [{ zt: '已送测', time:'', address: 'huanhang屈服强度：' + qualified.qfqd + 'huanhang抗拉强度：' + qualified.klqd + 'huanhang延伸率：' + qualified.ysl + 'huanhangR值：' + qualified.r + 'huanhangN值：' + qualified.n + 'huanhang粗糙度PC值：' + qualified.pc + 'huanhang粗糙度Ra值：' + qualified.ra + 'huanhang厚度：' + qualified.btz + 'huanhang镀锌量：' + qualified.dxl + 'huanhang操作人：' + app.globalData.yh_name }],
+        record: [{ zt: '已送测', time:'', address: 'huanhang屈服强度：' + qualified.qfqd + 'huanhang抗拉强度：' + qualified.klqd + 'huanhang延伸率：' + qualified.ysl + 'huanhangR值：' + qualified.r + 'huanhangN值：' + qualified.n + 'huanhang粗糙度PC值：' + qualified.pc + 'huanhang粗糙度Ra值：' + qualified.ra + 'huanhang厚度：' + qualified.btz + 'huanhang镀锌量：' + qualified.dxl + 'huanhang材料预警：' + qualified.defect + 'huanhang操作人：' + app.globalData.yh_name }],
         state: '已送测',
         qualified:qualified
       }, null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
@@ -2258,11 +2556,11 @@ if(!exis){
             record: [{ zt: '未使用', time: '', address: '到达开卷场地，卷料放在' + ku + '库位，操作人：' + app.globalData.yh_name }],
             state: '未使用'
           }, null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
-            const db = wx.cloud.database()
-            const _ = db.command
-            db.collection('mian').where({
-              kuwei:ku
-            }).remove()
+            // const db = wx.cloud.database()
+            // const _ = db.command
+            // db.collection('mian').where({
+            //   kuwei:ku
+            // }).remove()
             that.setData({
               modalName: 'Modal',
               coty: '签收成功！'
@@ -2281,7 +2579,7 @@ if(!exis){
                 console.log(element,'就是这个')
                 element.kuwei = ku
                 // element.record = record.record.push({ zt: '未使用', time: that.timefun(false), address: '到达开卷场地，卷料放在'+ku+'库位，操作人：'+app.globalData.yh_name })
-                element.record.push({ zt: '未使用', time: that.timefun(false), address: '到达开卷场地，卷料放在' + ku + '库位，操作人：' + app.globalData.yh_name })
+                element.record.push({ zt: '未使用', time:Date(), address: '到达开卷场地，卷料放在' + ku + '库位，操作人：' + app.globalData.yh_name })
                 element.state = '未使用'
                 liaopianone = liaopianone.concat(faliao.splice(j,1))
                 that.setData({
@@ -2398,7 +2696,7 @@ if(!exis){
         var that = this
         var escjuan = this.data.record
             escjuan.kuwei = this.data.ku
-            escjuan.record.push({ zt: '余卷', time:that.timefun(false), address: '多余卷料退料,操作人：' + app.globalData.yh_name })
+            escjuan.record.push({ zt: '余卷', time:Date(), address: '多余卷料退料,卷料放在'+ this.data.ku +'库位,操作人：' + app.globalData.yh_name })
             escjuan.state = '余卷'
         await wx2.requestSync( //NO.4
           app.globalData.url+"updateMian",
@@ -2406,7 +2704,7 @@ if(!exis){
             _id: escjuan._id,
             kuwei: that.data.ku,
             gjh: escjuan.gjh,
-            record: [{ zt: '余卷', time:'', address:'多余卷料退料,操作人：' + app.globalData.yh_name }],
+            record: [{ zt: '余卷', time:'', address:'多余卷料退料,卷料放在'+ that.data.ku +'库位,操作人：' + app.globalData.yh_name }],
             state: '余卷'
           }, null, 'POST').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
             var liaopianone = that.data.liaopianone
@@ -2661,8 +2959,9 @@ if(!exis){
 
   },
   timefun: function (a) {
-    const db = wx.cloud.database()
+ 
     if (a === true) {
+    const db = wx.cloud.database()     
       return db.serverDate()
     } else if (a === false) {
       return Date()
@@ -2672,21 +2971,89 @@ if(!exis){
   /**
    * 生命周期函数--监听页面初次渲染完成
    */
-  onReady: function () {
+  onReady: async function () {
+    var that = this
     this.quanxian(40)
-    let gd = wx.getSystemInfoSync().windowHeight;
-    let kd = wx.getSystemInfoSync().windowWidth;
-    let wid = kd/750
+    let systemInfo = wx.getSystemInfoSync()
+//     // px转换到rpx的比例
+//     let pxToRpxScale = 750 / systemInfo.windowWidth;
+//     // 状态栏的高度
+//     let ktxStatusHeight = systemInfo.statusBarHeight * pxToRpxScale
+//     // 导航栏的高度
+//     let navigationHeight = 44 * pxToRpxScale
+//     // window的高度
+//     let ktxWindowHeight = systemInfo.windowHeight * pxToRpxScale
+//     // 屏幕的高度
+//     let ktxScreentHeight = systemInfo.screenHeight * pxToRpxScale
+//     // 底部tabBar的高度
+//     let tabBarHeight = ktxScreentHeight - ktxStatusHeight - navigationHeight - ktxWindowHeight
+// console.log(pxToRpxScale,ktxStatusHeight,navigationHeight,ktxWindowHeight,ktxScreentHeight,tabBarHeight)
+    let gd = systemInfo.windowHeight;
+    let kd = systemInfo.windowWidth;
+    let wid = 750/kd
+    var view = await this.scrollview('.coont')
+    console.log(view)
+    var view1 = await this.scrollview('#biaotou1')
+    // var view2 = await this.scrollview('.weizhidahezi')
+    // console.log(view2,"位置大盒子")   
+    var box = (view1.top - view.top - view.height) * this.data.wid
+    // console.log(box)
+    // var box0 = await this.scrollview('.biaotou') 
+    var box1 = await this.scrollview('.box11')
+    // var box2 = await this.scrollview('.box11')
+    // var box3 = await this.scrollview('.box11')
+    // const query = wx.createSelectorQuery().in(this);
+    // query.select('#box1').boundingClientRect(data => {
+      // scroll-view组件高度scrollHeight
+      console.log(box1)
+  // that.scrollHeight = parseInt(((gd - data.height + 1) * (750 / kd)));
+// }).exec();
+    console.log(gd,kd,wid,that.scrollHeight)
     this.setData({
       wid,
        gd,
-      'h[0]': gd - 153*wid,
-      'h[1]': gd - 700*wid,
-      'h[2]': (gd - 196*wid)/2,
-      'h[3]': gd - 168 * wid    
+      // 'h[0]': gd - 153*wid,
+      // 'h[1]': gd - 700*wid,
+      'h[1]': (gd/2)*wid,
+      'h[0]':(gd-(box1.top+box1.height))*wid ,
+      'h[2]': (gd - 196/wid)/2,
+      'h[3]': gd - 168 / wid,
+      // "h[1]":(gd - view1.top -view1.height *2-box) * wid    
     });
   },
+scrollHeight: async function (p) {
+  // let gd = wx.getSystemInfoSync().windowHeight;
+  // let kd = wx.getSystemInfoSync().windowWidth;
+  // let wid = 750/kd
 
+  // var box0 = await this.scrollview('.box11') 
+  // var box1 = await this.scrollview('.biaotou')
+  // var box2 = await this.scrollview('.box11')
+  // var box3 = await this.scrollview('.box11')
+  // const query = wx.createSelectorQuery().in(this);
+  // query.select('#box1').boundingClientRect(data => {
+    // scroll-view组件高度scrollHeight
+    // console.log(data)
+// that.scrollHeight = parseInt(((gd - data.height + 1) * (750 / kd)));
+// }).exec();
+  // console.log(gd,kd,wid,that.scrollHeight)
+  // this.setData({
+  //   'h[1]':(gd-box1.top-box1.height)*wid ,
+  //   'h[0]':(gd-box0.top-box1.height)*wid ,
+  //   'h[2]': (gd - 196*wid)/2,
+  //   'h[3]': gd - 168 * wid    
+  // });
+  // var view = await this.scrollview('.coont')
+  // console.log(view)
+  var view1 = await this.scrollview('#biaotou1')
+  // var view2 = await this.scrollview('.weizhidahezi')
+  // console.log(view2,"位置大盒子")   
+  console.log(view1,'全选确认')
+  // var box = (view1.top - view.top - view.height) * this.data.wid
+  this.setData({
+        'h[1]':Math.round((this.data.gd - view1.top - view1.height + p) * this.data.wid )
+  })
+},
   /**
    * 生命周期函数--监听页面显示
    */

@@ -1,4 +1,6 @@
 // pages/chaxun/yhchaxun/yhchaxun.js
+// var dayjs = require('../../miniprogram_npm/miniprogram_npm/dayjs/index')
+const wx2 = require('../../../utils/request.js') //添加引用
 var app = getApp()
 Page({
 
@@ -88,9 +90,33 @@ if (f === 0){//编辑
         }
   });
 }else if(f === 1){
-  const db = wx.cloud.database()
-  const _ = db.command
-  
+  // const db = wx.cloud.database()
+  // const _ = db.command
+  wx2.requestSync(
+    app.globalData.url+"deleteUser",
+     {
+      openId:data.openId
+    }, null,'GET').then(res=>{
+      if(res.data === 1){
+        let items = that.data.items
+        items.splice(inx,1)
+        that.setData({
+          items
+        })
+        wx.showToast({
+          title: '删除成功',
+          icon: 'success',
+          duration: 2000
+        })
+}else{
+  wx.showToast({
+    title: '删除失败',
+    icon: 'error',
+    duration: 2000
+  })  
+}
+})
+return
   db.collection('test').doc(data._id)
     .remove({
       success: function (res) {
@@ -190,6 +216,18 @@ if (f === 0){//编辑
 
 
       var that = this
+      wx2.requestSync( //NO.4
+        app.globalData.url+"allUser",
+        null,null,'GET').then(res =>{
+          console.log(res.data)
+          wx.hideLoading()
+          that.setData({
+            items:res.data
+          })
+        })
+
+
+return
     wx.cloud.callFunction({
         name:'echo',
         data:{

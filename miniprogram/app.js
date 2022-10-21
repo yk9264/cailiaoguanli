@@ -5,30 +5,52 @@ const wx2 = require('./utils/request.js') //添加引用
 App({
 
   // miniprogram\miniprogram_npm\miniprogram_npm\dayjs
-  onLaunch: function () {
-    if (!wx.cloud) {
-      console.error('请使用 2.2.3 或以上的基础库以使用云能力')
-    } else {
-      wx.cloud.init({
-        // env 参数说明：
-        //   env 参数决定接下来小程序发起的云开发调用（wx.cloud.xxx）会默认请求到哪个云环境的资源
-        //   此处请填入环境 ID, 环境 ID 可打开云控制台查看
-        //   如不填则使用默认环境（第一个创建的环境）
-        // env: 'cloud1-1goryodoc213f021',
-        traceUser: true,
-      })
-    }
+  onLaunch:function () {
+
+  //  await wx2.requestSync( //NO.2
+  //      "https://lotus.csvw.com/csit/pfsc-juanliao-prod/getMian",
+  //     null, null, 'GET').then(res => {
+  //       console.log(res)
+      // })      
+      // wx.request({
+      //   url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/getMian",
+      //   data:null,
+      //   // method:_method,
+      //   // method:_method,
+      //   success:function(res){
+      //     console.log(res)
+      //     }
+      //     })
+
+
+
+
+    // if (!wx.cloud) {
+    //   console.error('请使用 2.2.3 或以上的基础库以使用云能力')
+    // } else {
+    //   wx.cloud.init({
+    //     // env 参数说明：
+    //     //   env 参数决定接下来小程序发起的云开发调用（wx.cloud.xxx）会默认请求到哪个云环境的资源
+    //     //   此处请填入环境 ID, 环境 ID 可打开云控制台查看
+    //     //   如不填则使用默认环境（第一个创建的环境）
+    //     // env: 'cloud1-1goryodoc213f021',
+    //     traceUser: true,
+    //   })
+    // }
 
 
     // this.huoquqd()
   },
 
   globalData: {
-    // url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
+    url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
     // url: "https://lotus.csvw.com/csit/pfsc-juanliao-test/",//外网公司测试链接
     // url: "http://10.122.187.143:8989/pfsc-juanliao-test/",//内网公司测试链接
-    url: "https://yangke.work/",//外网自己的腾讯云服务器链接
-    // url: "http://172.28.136.13:8080/",//本地链接
+    // url: "https://yangke.work/",//外网自己的腾讯云服务器链接
+    // url: "https://172.28.136.13:443/",//本地链接
+    //  url: "http://172.28.136.13:8080/",//主链接 本地链接 
+     backurl:"https://yangke.work/",//备用链接 外网自己的腾讯云服务器链接
+    // backurl:"https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//备用测试链接
     ljh: [],//零件清单
     juanliao: [],//场地上的卷料
     openjuanliao: [],//正在生产的卷料

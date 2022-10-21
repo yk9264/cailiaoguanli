@@ -1,2 +1,39 @@
-<!--pages/index2/index2.wxml-->
-<text>pages/index2/index2.wxml</text>
+<!--pages/cailiao/cailiao.wxml-->
+<form action="" catchsubmit="zhuce" data-target="Modal">  <!-- catchreset="tianjia" -->
+<view class="cu-form-group">
+  <view class="title">姓名：</view>
+  <input value="{{zhuce.name}}" placeholder="输入姓名" disabled="" name='name' ></input>
+</view>
+<view class="cu-form-group">
+  <view class="title">工号：</view>
+  <input type="text" value="{{zhuce.workNumber}}" placeholder="输入工号" disabled="" name='workNumber'></input>
+</view>
+<view class="cu-form-group margin-top">
+  <view class="title">工段：</view>
+  <picker bindchange="bindPickerChange" data-id="gongduan" value="{{index}}" range="{{months}}">
+    <view class="picker">
+				{{index?months[index]:'点击选择工段'}}
+			</view>
+  </picker>
+</view>
+<view class="cu-form-group">
+  <view class="title">班次：</view>
+  <picker bindchange="bindPickerChange" data-id="banci" value="{{indes}}" range="{{montha}}">
+    <view class="picker">
+				{{indes?montha[indes]:'点击选择班次'}}
+			</view>
+  </picker>
+</view>
+<!-- <view class="cu-form-group">
+  <view class="title">权限：</view>
+  <input type="text" value="{{zhuce.quanxian}}" disabled=""></input>
+</view> -->
+
+<view class="box2">
+
+  <button class="cu-btn bg-orange round shadow" bindtap ="resets">清空</button>
+
+  <button class="cu-btn bg-orange round shadow" form-type="submit" >注册</button>
+</view>
+
+</form>

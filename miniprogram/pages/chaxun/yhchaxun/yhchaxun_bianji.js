@@ -1,5 +1,6 @@
 // pages/chaxun/yhchaxun/yhchaxun_bianji.js
 var i = getApp()
+const wx2 = require('../../../utils/request.js') //添加引用
 Page({
 
   /**
@@ -7,12 +8,28 @@ Page({
    */
   data: {
 nb:0,
-mian:{}
+mian:{},
+months:["7-C1","7-100","7-200","物流","QRK","返工","机修","模修","仓库"],
+montha:["A","B"]
   },
 
   /**
    * 生命周期函数--监听页面加载
    */
+  bindPickerChange:function (e) {
+    if (e.target.dataset.id === "gongduan") {
+      this.setData({
+        [e.target.dataset.id]:this.data.months[e.detail.value],
+        index:e.detail.value
+      })
+    }else if(e.target.dataset.id === "banci"){
+      this.setData({    
+      [e.target.dataset.id]:this.data.montha[e.detail.value],
+      indes:e.detail.value
+    })
+    }
+    console.log(e)
+  },
   onLoad: function (options) {
     wx.hideShareMenu()
     
@@ -51,13 +68,14 @@ if (this.data.nb === 1){
 
 
   },
-tianjia: async function(e){
+tianjia:function(e){
   if (this.data.nb === 2){
     console.log(e)
     var b = e.detail.value
-    
+    console.log(b)
+    return 
     b.quanxian = b.quanxian!=''? parseFloat(b.quanxian.replace(/\D/g, '')):false
-    b.gonghao = b.gonghao!=''? parseFloat(b.gonghao.replace(/\D/g, '')):false
+    b.workNumber = b.workNumber!=''? parseFloat(b.workNumber.replace(/\D/g, '')):false
     var id = this.data.mian._id
     var c = new Object
     var d = new Object
@@ -83,22 +101,33 @@ tianjia: async function(e){
     if(ar.length === 0){ return}
 console.log(c)
 console.log(b,id)   
-    var fa = await i.xiugai('test',b,id)
-    console.log(fa)
-    var fa = await i.xiugai('xxoo',b,id)
-    console.log(fa)
+    // var fa = await i.xiugai('test',b,id)
+    // console.log(fa)
+    // var fa = await i.xiugai('xxoo',b,id)
+    // console.log(fa)
+    
     const eventChannel = this.getOpenerEventChannel()
     eventChannel.emit('update', c);
   }else{
 console.log(e)
 var b = e.detail.value
-b.quanxian = parseFloat(b.quanxian.replace(/\D/g, ''))
-b.gonghao = parseFloat(b.gonghao.replace(/\D/g, ''))
-var fa = await i.tianjia('test',b)
-console.log(fa)
-b._id = fa._id
-  const eventChannel = this.getOpenerEventChannel()
-  eventChannel.emit('tpdate', b);
+b.quanxian = parseInt(b.quanxian)
+// b.workNumber = parseFloat(b.workNumber.replace(/\D/g, ''))
+
+console.log(b)
+
+var that = this
+wx2.requestSync( //NO.4
+  app.globalData.url+"updateUser",
+  b,null,'GET').then(res =>{
+console.log(res)
+  })
+
+// var fa = await i.tianjia('test',b)
+// console.log(fa)
+// b._id = fa._id
+//   const eventChannel = this.getOpenerEventChannel()
+//   eventChannel.emit('tpdate', b);
   }
 
 },
