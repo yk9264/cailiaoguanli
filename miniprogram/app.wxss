@@ -147,9 +147,9 @@
   justify-content: center;
   flex-wrap: wrap;
 }
-.box2 button{
-  width: 250rpx;
-  margin: 25rpx 25rpx 30rpx 25rpx; 
+/* .box2 button{ */
+  /* width: 250rpx; */
+  /* margin: 25rpx 25rpx 30rpx 25rpx;  */
   /* margin-bottom: 30rpx; */
   /* border:2rpx solid #bfbfbf ; */
-} 
+/* }  */

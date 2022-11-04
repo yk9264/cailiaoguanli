@@ -1,0 +1,28 @@
+<!--pages/record/record.wxml-->
+<text>pages/record/record.wxml</text>
+<view class="cu-form-group">
+		<view class="title">开始时间</view>
+		<picker mode="date" value="{{startdate}}" start="2022-08-01" end="{{indate}}" bindchange="startDateChange">
+			<view class="picker">
+				{{startdate}}
+			</view>
+		</picker>
+	</view>
+  <view class="cu-form-group">
+		<view class="title">结束时间</view>
+		<picker mode="date" value="{{enddate}}" start="2022-08-01" end="{{indate}}" bindchange="endDateChange">
+			<view class="picker">
+				{{enddate}}
+			</view>
+		</picker>
+	</view>
+  <view class="cu-form-group">
+		<view class="title">多列选择</view>
+		<picker mode="multiSelector" bindchange="MultiChange" bindcolumnchange="MultiColumnChange" value="{{index}}"
+		 range="{{multiArray}}">
+			<view class="picker">
+				{{multiArray[0][index[1]]}}
+			</view>
+		</picker>
+	</view>
+  <button bindtap="shiyan">实验</button>

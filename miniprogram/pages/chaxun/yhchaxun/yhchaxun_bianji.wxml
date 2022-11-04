@@ -16,7 +16,7 @@
 
 
 
-<view class="cu-form-group margin-top">
+<view hidden="{{disa}}" class="cu-form-group margin-top">
   <view class="title">工段：</view>
   <picker bindchange="bindPickerChange" data-id="gongduan" value="{{index}}" range="{{months}}">
     <view class="picker">
@@ -25,8 +25,7 @@
 			</view>
   </picker>
 </view>
-
-<view class="cu-form-group">
+<view hidden="{{disa}}" class="cu-form-group">
   <view class="title">班次：</view>
   <picker bindchange="bindPickerChange" data-id="banci" value="{{indes}}" range="{{montha}}">
     <view class="picker">
@@ -35,9 +34,22 @@
 			</view>
   </picker>
 </view>
+<view hidden="{{!disa}}" class="cu-form-group">
+  <view class="title">工段：</view>
+  <input type="text" value="{{mian.gongduan}}"  disabled="{{disa}}"/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+</view>
+<view hidden="{{!disa}}" class="cu-form-group">
+  <view class="title">班次：</view>
+  <input type="text" value="{{mian.banci}}"  disabled="{{disa}}"/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+</view>
 
-
-
+<view class="cu-form-group">
+  <view class="title">OpenId:</view>
+  <input class='' value="{{mian.openId}}" type="number" disabled="{{true}}" name='openId'  placeholder=""/>
+  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+</view>
 
 <!-- <view class="cu-form-group">
   <view class="title">工段:</view>
@@ -48,16 +60,41 @@
   <input class='' value="{{mian.banci}}" focus = "{{false}}" type="text" disabled="{{disa}}" name='banci'placeholder="输入A班或者B班"/>
   <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="gjh">扫码</button> 
 </view> -->
-<view class="cu-form-group">
-  <view class="title">权限:</view>
-  <input class='' value="{{mian.quanxian}}" type="number" disabled="{{disa}}" name='quanxian'  placeholder="输入权限等级"/>
-  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+<view class="cu-form-group margin-top">
+  <!-- <view class="title">权限:</view>
+  <input class='' value="{{mian.quanxian}}" type="number" disabled="false" name='quanxian'  placeholder="输入权限等级"/>
+
+</view>
+<view class="cu-form-group"> -->
+
+    <view class="title"><text style="color: crimson;">超级管理员</text></view>
+		<switch class="red sm" name="1" bindchange="bindswitch" disabled="{{disa?true:superuser!=='oVjhO5Djs4UzOOIGkE0KEJAbLT0A'?true:mian.openId==='oVjhO5Djs4UzOOIGkE0KEJAbLT0A'}}" checked="{{1&mian.quanxian}}"></switch>
 </view>
 <view class="cu-form-group">
-  <view class="title">OpenId:</view>
-  <input class='' value="{{mian.openId}}" type="number" disabled="{{true}}" name='openId'  placeholder=""/>
-  <!-- <button class="cu-btn bg-green shadow" bindtap = "saoma" data-id="zl">扫码</button> -->
+		<view class="title">删除权限</view>
+		<switch name="2" disabled="{{disa}}" checked="{{2&mian.quanxian}}" ></switch>
 </view>
+<view class="cu-form-group">
+		<view class="title">料片生产</view>
+		<switch name="4" disabled="{{disa}}" checked="{{4&mian.quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">卷料生产</view>
+		<switch name="8" disabled="{{disa}}" checked="{{8&mian.quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">实验室登记</view>
+		<switch name="16" disabled="{{disa}}" checked="{{16&mian.quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">上传卷料</view>
+		<switch name="32" disabled="{{disa}}" checked="{{32&mian.quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">卷料出库</view>
+		<switch name="64" disabled="{{disa}}" checked="{{64&mian.quanxian}}" ></switch>
+</view>
+
 <view class="box2" wx:if="{{!disa}}">
   <button class="cu-btn bg-orange round shadow" bindtap ="resets">清空</button>
   <!-- <button class="cu-btn bg-orange round shadow" bindtap = "calculator">扫一扫</button> -->
@@ -78,14 +115,14 @@
     </view>
   </view>
 </view>
-<view class="des" style="">卷料出库 权限为64</view>
+<!-- <view class="des" style="">卷料出库 权限为64</view>
 <view class="des">上传卷料 权限为32</view>
 <view class="des">实验室登记 权限为16</view>
 <view class="des">卷料生产 权限为8</view>
 <view class="des">料片生产 权限为4</view>
 <view class="des">删除权限 权限为2</view>
 <view class="des">添加用户 权限为1</view>
-<view class="des">多权限开通累加即可</view>      
+<view class="des">多权限开通累加即可</view>       -->
 
 
 

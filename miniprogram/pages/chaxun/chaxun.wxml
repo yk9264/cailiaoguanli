@@ -75,4 +75,46 @@
       <text>{{item.name}}</text>
     </view>
   </view>
+  <view class="cu-modal {{modalName=='RadioModal'?'show':''}}" bindtap="hideModal">
+  <view class="cu-dialog" catchtap>
+    <radio-group class="block">
+      <view class="cu-list menu text-left">
+        <!-- <view class="cu-item" wx:for="{{5}}" wx:key>
+          <label class="flex justify-between align-center flex-sub">
+            <view class="flex-sub">Item {{index +1}}</view>
+            <radio class="round"></radio>
+          </label>
+        </view> -->
+        <view class="cu-form-group">
+		<view class="title"><text style="color: crimson;">超级管理员</text></view>
+		<switch  class="red sm" name="1" disabled="true" checked="{{1&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">删除权限</view>
+		<switch name="2" disabled="true" checked="{{2&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">料片生产</view>
+		<switch name="4" disabled="true" checked="{{4&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">卷料生产</view>
+		<switch name="8" disabled="true" checked="{{8&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">实验室登记</view>
+		<switch name="16" disabled="true" checked="{{16&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">上传卷料</view>
+		<switch name="32" disabled="true" checked="{{32&quanxian}}" ></switch>
+</view>
+<view class="cu-form-group">
+		<view class="title">卷料出库</view>
+		<switch name="64" disabled="true" checked="{{64&quanxian}}" ></switch>
+</view>
+      </view>
+    </radio-group>
+  </view>
+</view>
   <!-- <view style="height:555px" >哈哈</view> -->

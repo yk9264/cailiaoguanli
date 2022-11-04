@@ -22,7 +22,8 @@
     "pages/demo/demo",
     "pages/liaopianlvli/liaopianlvli",
     "pages/demo1/demo1",
-    "pages/liaopianchuku/liaopianchuku"
+    "pages/liaopianchuku/liaopianchuku",
+    "pages/record/record"
   
   ],
   "window": {

@@ -38,10 +38,10 @@ padding: 10rpx 10rpx 10rpx 10rpx;
 border-top: 2rpx solid #ccc;
 line-height: 22px;
 }
-.flex{
+/* .flex{
   display:flex;
   justify-content: space-around;
-}
+} */
 /*--------------------------------------------------------------------------------------------*/
 /* pages/ceshi/ceshi.wxss */
 page{

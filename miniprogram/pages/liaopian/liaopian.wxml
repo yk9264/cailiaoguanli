@@ -69,7 +69,7 @@
 <view class="box2" hidden="{{list[1].id!=inx}}">
   <view wx:if="{{ljh.length > 0}}">
     <form action="" catchsubmit="jisuantijiao" data-target="Modal">
-      <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]}}px">
+      <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]}}rpx">
         <!-- catchreset="tianjia" -->
         <!-- <view class="box1"> -->
         <!-- <view>零件号:</view> -->
@@ -126,10 +126,18 @@
           <input value="{{ljh[0].single.zongshu - ljh[0].single.shengyu}}" disabled="true" placeholder="" name='ljscjs'></input>
         </view>
       </scroll-view>
-      <view class="flex">
+      <view class="box11">
         <!-- <button class="cu-btn bg-orange round shadow" form-type='reset'>清空</button> -->
-        <button class="cu-btn bg-orange shadow" bindreset="resets">清空</button>
-        <button class="cu-btn bg-orange shadow" form-type="submit">确定</button>
+        <view class="margin-tb-sm text-center">
+       <button class="cu-btn bg-orange shadow" bindreset="resets">清空</button>       
+        </view>
+        <view class="margin-tb-sm text-center">
+         <button class="cu-btn bg-orange shadow" bindtap="lvli">记录</button>       
+      </view>
+      <view class="margin-tb-sm text-center">
+        <button class="cu-btn bg-orange shadow" form-type="submit">确定</button>        
+      </view>
+
         <!-- <button class="cu-btn bg-orange round shadow" form-type="submit" >确定</button> -->
       </view>
     </form>
@@ -162,7 +170,7 @@
       </view>
     </mp-slideview> -->
   <form action="" catchsubmit="chukutijiao" catchreset="formReset" data-target="Modal">
-    <view class="biaodan" style="height:{{h[1]}}px"  >
+    <view class="biaodan" style="height:{{h[1]}}rpx"  >
 
 
     <!-- <scroll-view refresher-enabled="{{true}}" refresher-default-style="black" bindrefresherrefresh="huoqulp" refresher-triggered="{{xiala}}" class="" scroll-x="false" scroll-y="true" style="height:{{h[0]-150}}px"> -->

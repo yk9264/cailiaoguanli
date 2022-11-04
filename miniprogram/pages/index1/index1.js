@@ -345,7 +345,7 @@ if (Object.prototype.toString.call(res.data) === "[object Array]") {
     // console.log(app.globalData.ljh)
     //       })
 //------------------------------------
-app.lnitialize()
+// app.lnitialize()
 
   },
   /**

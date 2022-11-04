@@ -133,6 +133,12 @@ Page({
 
   },
   plan_input:function (params) {},
+  lvli:function (e) {
+    wx.navigateTo({
+      url: '/pages/record/record',
+
+    })
+  },
   plan_pull : async function (params) {
     var res = await wx2.requestSync(
       app.globalData.url+"getNote",
@@ -1289,7 +1295,7 @@ console.log("错误")
   onReady: function () {
     let gd = wx.getSystemInfoSync().windowHeight;
     let kd = wx.getSystemInfoSync().windowWidth;
-    let wid = kd / 750
+    let wid = 750/kd
     console.log("高度",gd,"宽度",kd)
     this.setData({
       wid,
@@ -1297,8 +1303,10 @@ console.log("错误")
       // 'h[0]': gd - 153*wid,
       // 'h[1]': gd - 724*wid,
       // 'h[2]': (gd - 196*wid)/2,
-      'h[0]': gd - 168 * wid,
-      'h[1]': gd - 250 * wid
+      // 'h[0]': gd - 168 * wid,
+      'h[0]': gd *0.81*wid,
+      'h[1]': gd *0.79*wid,
+      // 'h[1]': gd - 250 * wid
     });
   },
   /**

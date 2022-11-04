@@ -44,7 +44,7 @@ ceshi:function(e){
 },
 
 
-  massage:function(e){
+  massage: async function(e){
 console.log(e)
 var f = e.detail.index
 var inx = e.currentTarget.dataset.index
@@ -92,6 +92,17 @@ if (f === 0){//编辑
 }else if(f === 1){
   // const db = wx.cloud.database()
   // const _ = db.command
+  var  buer = await wx.showModal({
+    title:'删除用户'+data.name,
+    // cancelColor: 'cancelColor',
+    content:'是否删除？'
+  })
+  if (buer.confirm) {
+    console.log('用户点击是')
+  } else if (buer.cancel) {
+    console.log('用户点击否')
+    return
+  }
   wx2.requestSync(
     app.globalData.url+"deleteUser",
      {

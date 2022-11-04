@@ -1,5 +1,5 @@
 // pages/chaxun/yhchaxun/yhchaxun_bianji.js
-var i = getApp()
+var app = getApp()
 const wx2 = require('../../../utils/request.js') //添加引用
 Page({
 
@@ -35,8 +35,8 @@ montha:["A","B"]
     
 console.log(options)
 this.setData({
-  nb:Number(options.id)
-  
+  nb:Number(options.id),
+  superuser:app.globalData.yh_id
 })
 var that = this
 // console.log(option.query)
@@ -68,12 +68,78 @@ if (this.data.nb === 1){
 
 
   },
-tianjia:function(e){
-  if (this.data.nb === 2){
+  bindswitch:function (e) {
     console.log(e)
+  },
+tianjia: async function(e){
+
+  if (this.data.nb === 2){
+  // var eventChannel = this.getOpenerEventChannel()    
+    console.log(e)
+    var mian = this.data.mian
     var b = e.detail.value
+    b.quanxian = Number(b.quanxian)
     console.log(b)
-    return 
+    var quanxian = 0
+    for (const k in b) {
+      if (Object.hasOwnProperty.call(b, k)) {
+        const obj = b[k];
+        if (obj==='') {
+            wx.showToast({
+              title: '请填写完整信息！',
+              icon: 'error',
+              duration: 2000
+            })
+            return
+        }
+        if (obj === true) {
+          console.log(obj,k)
+          quanxian = quanxian + Number(k)
+          delete b[k]        
+        }else if(obj === false){
+          delete b[k] 
+        }
+      }
+    }
+    b.quanxian = quanxian
+    var bl = true
+    for (const k in b) {
+      if (Object.hasOwnProperty.call(b, k)) {
+        const obj = b[k];
+        if (obj !== mian[k]) {
+          bl = false
+        }
+      }
+    }
+    if (bl) {
+        wx.showToast({
+          title: '没有修改!',
+          icon: 'error',
+          duration: 2000
+        })
+        return  
+    }
+    console.log(quanxian,b)
+
+    // return 
+
+    // await 
+    wx2.requestSync( //NO.4
+      app.globalData.url+"updateUser",
+    b,
+   null, 'get').then(res => { //任务成功执行的操作，对应Promise中的 resolve(res)函数
+    console.log(res)
+    if (res.data > 0) {
+      const eventChannel = this.getOpenerEventChannel()
+      eventChannel.emit('update',b);
+      wx.showToast({
+        title: '更新成功!',
+        icon:'success',
+        duration: 2000
+      })
+    }
+   })
+    return
     b.quanxian = b.quanxian!=''? parseFloat(b.quanxian.replace(/\D/g, '')):false
     b.workNumber = b.workNumber!=''? parseFloat(b.workNumber.replace(/\D/g, '')):false
     var id = this.data.mian._id

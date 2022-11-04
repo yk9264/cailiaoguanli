@@ -9,33 +9,35 @@ Page({
    */
   data: {
     iconList: [{
-      icon: 'cardboardfill',
+      icon: 'samefill',
       color: 'red',
       badge: 0,
       name: '卷料查询'
     }, {
-      icon: 'recordfill',
+      icon: 'friendaddfill',
       color: 'orange',
       badge: 0,
       name: '用户管理'
     },
      {
-      icon: 'picfill',
+      icon: 'samefill',
       color: 'yellow',
       badge: 0,
       name: '料片查询'
     }, 
-    // {
-    //   icon: 'noticefill',
-    //   color: 'olive',
-    //   badge: 0,
-    //   name: '性能查询'
-    // }, {
+    {
+      icon: 'noticefill',
+      color: 'olive',
+      badge: 0,
+      name: '我的权限'
+    },
+    //  {
     //   icon: 'upstagefill',
     //   color: 'cyan',
     //   badge: 0,
     //   name: '生产查询'
-    // }, {
+    // },
+    //  {
     //   icon: 'clothesfill',
     //   color: 'blue',
     //   badge: 0,
@@ -60,7 +62,8 @@ Page({
   ],
 
   },
-  dianji:function(e){
+  dianji: async function(e){
+    var that = this
     console.log(e)
     let x = e.currentTarget.dataset.xx
     console.log(x)
@@ -82,9 +85,39 @@ Page({
       url: '/pages/chaxun/lpchaxun/lpchaxun',
     })
   }else if(x === 3){
-    wx.navigateTo({
-      url: '/pages/chaxun/home/home',
+    // wx.navigateTo({
+    //   url: '/pages/chaxun/home/home',
+    // })
+    this.time = setTimeout(() => {
+      // that.setData({
+      //   ingtxt:'--登陆超时--',
+      //   ing:0,
+      //   chaoshi:true
+      // })
+      wx.hideLoading()
+      console.log("超时")
+    }, 10000);
+    wx.showLoading({
+      title: '获取权限中',
     })
+   await wx2.requestSync( //NO.4
+      app.globalData.url+"allUser",
+      {openId:app.globalData.yh_id},null,'GET').then(res =>{
+        console.log(res.data)
+
+        wx.hideLoading()
+        app.globalData.yh_qx = res.data[0].quanxian
+        that.setData({
+          // items:res.data,
+          modalName:'RadioModal',
+          quanxian:app.globalData.yh_qx
+        })
+      })
+      clearTimeout(that.time)
+    // this.setData({
+    //   modalName:'RadioModal'
+    // })
+
   }else if(x === 4){
     wx.navigateTo({
       url: '/pages/chaxun/jlchaxun/jlchaxun',
@@ -112,6 +145,10 @@ Page({
    */
   onLoad: function (options) {
     wx.hideShareMenu()
+   console.log(app.globalData.yh_qx) 
+   this.setData({
+     quanxian:app.globalData.yh_qx
+   })
   },
 
   /**
@@ -127,7 +164,11 @@ Page({
   onShow: function () {
 
   },
-
+  hideModal(e) {
+    this.setData({
+      modalName: null
+    })
+  },
   /**
    * 生命周期函数--监听页面隐藏
    */

@@ -3,10 +3,8 @@ var dayjs = require('miniprogram_npm/miniprogram_npm/dayjs/index')
 var app = getApp()
 const wx2 = require('./utils/request.js') //添加引用
 App({
-
   // miniprogram\miniprogram_npm\miniprogram_npm\dayjs
   onLaunch:function () {
-
   //  await wx2.requestSync( //NO.2
   //      "https://lotus.csvw.com/csit/pfsc-juanliao-prod/getMian",
   //     null, null, 'GET').then(res => {
@@ -40,16 +38,19 @@ App({
 
 
     // this.huoquqd()
+
+    this.lnitialize()
+        // this.shiyixia()
   },
 
   globalData: {
-    url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
+    // url: "https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//外网公司正式链接
     // url: "https://lotus.csvw.com/csit/pfsc-juanliao-test/",//外网公司测试链接
     // url: "http://10.122.187.143:8989/pfsc-juanliao-test/",//内网公司测试链接
     // url: "https://yangke.work/",//外网自己的腾讯云服务器链接
     // url: "https://172.28.136.13:443/",//本地链接
-    //  url: "http://172.28.136.13:8080/",//主链接 本地链接 
-     backurl:"https://yangke.work/",//备用链接 外网自己的腾讯云服务器链接
+     url: "http://172.28.136.13:8080/",//主链接 本地链接 
+    //  backurl:"https://yangke.work/",//备用链接 外网自己的腾讯云服务器链接
     // backurl:"https://lotus.csvw.com/csit/pfsc-juanliao-prod/",//备用测试链接
     ljh: [],//零件清单
     juanliao: [],//场地上的卷料
@@ -60,6 +61,7 @@ App({
     yh_qx: '',
     yh_bc: ''
   },
+  
   show: function (x, y) { //滑动事件收回
 
     for (let i = 0; i < x.length; i++) {
@@ -103,6 +105,7 @@ App({
     })
   },
   lnitialize: async function () {  //获取材料清单
+    var that = this
     wx2.requestSync( //NO.2
       this.globalData.url + "getPart",
       {
@@ -111,6 +114,7 @@ App({
         op: "!="
       }, null, 'GET').then(res => {
         this.globalData.ljh = res.data
+        this.shiyixia(res.data)
         console.log(this.globalData.ljh)
       })
     // this.globalData.ljh = date.result.data
@@ -572,10 +576,50 @@ App({
     // console.log(faliao,liaopianone)
     //  console.log(i.globalData.juanliao,this.data)
   },
-  shiyixia: function (e) {
-    this.e = "实验"
+  shiyixia: async function (e) {
+    console.log("开始就运行啦",e)
+    var ljharr = []
+    var ljhmax = []
+    for (let i = 0; i < e.length; i++) {
+       const ele = e[i];     
+    ljharr.push(ele.modelCode)
+    }
+    function removeRepete(array){
+      let newSet=new Set()
+      array.forEach(v => {
+        newSet.add(v)
+      });
+      return Array.from(newSet)
+    }
+    console.log(ljharr)
+    // console.log(removeRepete(ljharr),'123');
+    ljhmax[0] = removeRepete(ljharr)
+    var ljhmin = []
+    var txt
+      for (let j = 0; j < ljhmax[0].length; j++) {
+      const ele = e[j];
 
-    console.log(this.yang, e)
+    for (let i = 0; i < e.length; i++) {
+        const ela = ljharr[i];
+        console.log(ela.partId)
+        if(ela.modelCode === ele){
+          // ljhmax[j+1].push(ele.partId)
+          ljhmin.push(ela.partId)
+          console.log(ela.partId)
+        }
+        // ljharr[j+1]=ljhmin
+        // ljhmin =[]
+        // ljhmax[j+1] = ljhmin
+
+        txt = JSON.stringify(ljhmin)
+        ljhmax[j+1]=JSON.parse(txt)           
+        ljhmin = []
+      }
+    }
+   console.log(ljhmax,'max')
+    //结果为[1,2,3,4]
+
+
   },
   fenlei: function (y, k, e, f) {
     let arr = []
